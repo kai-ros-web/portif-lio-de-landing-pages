@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. André Lima | Advocacia Especializada</title>
+<meta name="description" content="Soluções jurídicas estratégicas com foco em resultado. Consulta inicial gratuita.">
+
+<!--
+  ===================================================================
+  COMO PERSONALIZAR ESTA PÁGINA
+  ===================================================================
+  1) CORES / FONTES: tudo fica em css/style.css, dentro de ":root"
+     (bem no topo do arquivo). Troque os valores das variáveis e a
+     página inteira muda de cor automaticamente.
+
+  2) IMAGENS: todas as imagens estão na pasta /images e são chamadas
+     por um "data-img" comentado ao lado de cada <img>. Basta trocar
+     o arquivo dentro de /images mantendo o MESMO NOME, ou editar o
+     atributo "src" da tag <img> para apontar para outro arquivo.
+     Enquanto você não coloca suas fotos, a página usa imagens de
+     placeholder (geradas por placehold.co) só para você visualizar
+     o layout — troque antes de publicar.
+
+  3) TEXTOS: todo o texto (nome, telefone, WhatsApp, número da OAB,
+     depoimentos, perguntas frequentes) está direto no HTML abaixo,
+     em português, fácil de encontrar com Ctrl+F.
+
+  4) WHATSAPP: procure por "5511999999999" neste arquivo e troque
+     pelo número real (com DDI 55 + DDD + número, só números).
+  ===================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- ============ BOTÃO FLUTUANTE WHATSAPP ============ -->
+<a
+  class="whatsapp-float"
+  href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta."
+  target="_blank"
+  rel="noopener"
+  aria-label="Falar no WhatsApp"
+>
+  <span class="whatsapp-float__icon" aria-hidden="true">
+    <span class="whatsapp-float__dot"></span>
+  </span>
+  <span class="whatsapp-float__text">WhatsApp</span>
+</a>
+
+<!-- ============ CABEÇALHO ============ -->
+<header class="topbar" id="topbar">
+  <div class="container topbar__inner">
+    <a href="#topo" class="brand">Dr. André Lima</a>
+
+    <nav class="nav" id="nav">
+      <a href="#sobre" class="nav__link">Sobre</a>
+      <a href="#servicos" class="nav__link">Serviços</a>
+      <a href="#processo" class="nav__link">Processo</a>
+      <a href="#depoimentos" class="nav__link">Depoimentos</a>
+      <a href="#faq" class="nav__link">Dúvidas</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <a href="#contato" class="btn btn--gold btn--sm topbar__cta">Consulta grátis</a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MENU MOBILE ============ -->
+<div class="mobile-menu" id="mobileMenu">
+  <nav class="mobile-menu__nav">
+    <a href="#sobre" class="mobile-menu__link">Sobre</a>
+    <a href="#servicos" class="mobile-menu__link">Serviços</a>
+    <a href="#processo" class="mobile-menu__link">Processo</a>
+    <a href="#depoimentos" class="mobile-menu__link">Depoimentos</a>
+    <a href="#casos" class="mobile-menu__link">Casos</a>
+    <a href="#faq" class="mobile-menu__link">Dúvidas</a>
+  </nav>
+  <a href="#contato" class="btn btn--gold btn--block">Agendar consulta gratuita</a>
+  <a href="tel:+5511999999999" class="mobile-menu__phone">📞 (11) 99999-9999</a>
+</div>
+
+<main id="topo">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__card">
+
+        <span class="badge badge--light">🛡️ OAB/SP Nº 123.456</span>
+
+        <h1 class="hero__title">
+          Sua Solução<br>
+          Jurídica de<br>
+          <span class="text-gold">Confiança</span>
+        </h1>
+
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <p class="hero__subtitle">
+              Defendo seus direitos com estratégia, transparência e dedicação total —
+              da primeira conversa até a resolução do seu caso.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#contato" class="btn btn--gold">Agende sua consulta →</a>
+              <a href="https://wa.me/5511999999999" target="_blank" rel="noopener" class="btn btn--outline-light">Falar no WhatsApp</a>
+            </div>
+
+            <div class="hero__stars">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span>4.9 de 5 — mais de 200 avaliações</span>
+            </div>
+          </div>
+
+          <div class="hero__media">
+            <!-- data-img: images/hero-advogado.jpg (foto principal, retrato) -->
+            <img
+              src="https://placehold.co/700x820/13223a/e7c988?text=Foto+do+Advogado"
+              alt="Retrato do Dr. André Lima, advogado"
+              class="hero__photo"
+              loading="eager"
+            >
+            <div class="hero__media-badge">
+              <span class="hero__media-badge-stars">★★★★★ 4.9</span>
+              <span class="hero__media-badge-text">Orientação jurídica estratégica para você e sua empresa</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="stats">
+          <li class="stats__item">
+            <span class="stats__number">12+</span>
+            <span class="stats__label">Anos de experiência</span>
+          </li>
+          <li class="stats__item">
+            <span class="stats__number">98%</span>
+            <span class="stats__label">Taxa de êxito</span>
+          </li>
+          <li class="stats__item">
+            <span class="stats__number">300+</span>
+            <span class="stats__label">Casos resolvidos</span>
+          </li>
+          <li class="stats__item">
+            <span class="stats__number">100%</span>
+            <span class="stats__label">Sigilo e ética</span>
+          </li>
+        </ul>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE ============ -->
+  <section class="section" id="sobre">
+    <div class="container about">
+      <span class="badge">Sobre mim</span>
+      <div class="about__grid">
+        <h2 class="section__title">
+          Construído sobre<br>
+          ética, movido<br>
+          por <span class="text-gold-dark">justiça</span>
+        </h2>
+        <div class="about__text">
+          <p>
+            Sou um advogado focado em proteger os direitos dos meus clientes e entregar
+            soluções jurídicas claras, objetivas e orientadas a resultado.
+          </p>
+          <p>
+            Com experiência em diferentes áreas do Direito, combino pensamento estratégico
+            e execução precisa para conduzir cada caso com confiança. Meu compromisso é
+            com a discrição, a ética profissional e o melhor desfecho possível — porque o
+            seu caso merece mais do que um conselho, merece verdadeira defesa.
+          </p>
+          <a href="#contato" class="btn btn--gold-outline">Solicitar consulta gratuita →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVIÇOS ============ -->
+  <section class="section section--dark" id="servicos">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="badge badge--light">Minhas áreas</span>
+          <h2 class="section__title section__title--light">
+            Expertise em<br><span class="text-gold">quem confia</span>
+          </h2>
+        </div>
+        <div class="section-head__side">
+          <p class="section-head__text">
+            Atendimento jurídico com experiência comprovada e foco total em resultado.
+          </p>
+          <div class="carousel-nav">
+            <button class="carousel-btn" id="servicesPrev" aria-label="Serviço anterior">‹</button>
+            <button class="carousel-btn carousel-btn--active" id="servicesNext" aria-label="Próximo serviço">›</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel" id="servicesCarousel">
+        <article class="service-card">
+          <span class="service-card__tag">Empresarial</span>
+          <h3 class="service-card__title">Direito Empresarial</h3>
+          <!-- data-img: images/servico-empresarial.jpg -->
+          <img src="https://placehold.co/420x260/1c2f47/8b96a5?text=Direito+Empresarial" alt="Direito Empresarial" loading="lazy">
+          <p class="service-card__text">Suporte jurídico para startups, PMEs e empresas consolidadas — de contratos à governança.</p>
+          <a href="#contato" class="service-card__link" aria-label="Saiba mais sobre Direito Empresarial">→</a>
+        </article>
+
+        <article class="service-card service-card--featured">
+          <span class="service-card__tag">Litígio</span>
+          <h3 class="service-card__title">Contencioso Cível</h3>
+          <!-- data-img: images/servico-civel.jpg -->
+          <img src="https://placehold.co/420x260/0b1626/e7c988?text=Contencioso+C%C3%ADvel" alt="Contencioso Cível" loading="lazy">
+          <p class="service-card__text">Representação firme em disputas, garantindo seus direitos em cada etapa da negociação.</p>
+          <a href="#contato" class="service-card__link" aria-label="Saiba mais sobre Contencioso Cível">→</a>
+        </article>
+
+        <article class="service-card">
+          <span class="service-card__tag">Defesa</span>
+          <h3 class="service-card__title">Direito Criminal</h3>
+          <!-- data-img: images/servico-criminal.jpg -->
+          <img src="https://placehold.co/420x260/1c2f47/8b96a5?text=Direito+Criminal" alt="Direito Criminal" loading="lazy">
+          <p class="service-card__text">Defesa dedicada para quem responde a acusações, com foco total em proteger seus direitos.</p>
+          <a href="#contato" class="service-card__link" aria-label="Saiba mais sobre Direito Criminal">→</a>
+        </article>
+
+        <article class="service-card">
+          <span class="service-card__tag">Família</span>
+          <h3 class="service-card__title">Família &amp; Divórcio</h3>
+          <!-- data-img: images/servico-familia.jpg -->
+          <img src="https://placehold.co/420x260/1c2f47/8b96a5?text=Fam%C3%ADlia+%26+Div%C3%B3rcio" alt="Direito de Família" loading="lazy">
+          <p class="service-card__text">Assessoria compassiva e confidencial em divórcio, guarda de filhos e pensão alimentícia.</p>
+          <a href="#contato" class="service-card__link" aria-label="Saiba mais sobre Direito de Família">→</a>
+        </article>
+
+        <article class="service-card">
+          <span class="service-card__tag">Trabalhista</span>
+          <h3 class="service-card__title">Direito Trabalhista</h3>
+          <!-- data-img: images/servico-trabalhista.jpg -->
+          <img src="https://placehold.co/420x260/1c2f47/8b96a5?text=Direito+Trabalhista" alt="Direito Trabalhista" loading="lazy">
+          <p class="service-card__text">Defesa de trabalhadores e empresas em questões contratuais, rescisões e processos trabalhistas.</p>
+          <a href="#contato" class="service-card__link" aria-label="Saiba mais sobre Direito Trabalhista">→</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESSO ============ -->
+  <section class="section" id="processo">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="badge">Como funciona</span>
+        <h2 class="section__title">Um caminho claro até<br><span class="text-gold-dark">a solução do seu caso</span></h2>
+      </div>
+
+      <ol class="process">
+        <li class="process__step">
+          <span class="process__number">01</span>
+          <h3 class="process__title">Consulta inicial</h3>
+          <p class="process__text">Conversamos sobre sua situação, sem custo, para entender o problema em detalhes.</p>
+        </li>
+        <li class="process__step">
+          <span class="process__number">02</span>
+          <h3 class="process__title">Análise do caso</h3>
+          <p class="process__text">Estudo profundo dos fatos e documentos para mapear os melhores caminhos possíveis.</p>
+        </li>
+        <li class="process__step">
+          <span class="process__number">03</span>
+          <h3 class="process__title">Estratégia jurídica</h3>
+          <p class="process__text">Defino, com você, o plano de ação mais seguro e vantajoso para o seu objetivo.</p>
+        </li>
+        <li class="process__step">
+          <span class="process__number">04</span>
+          <h3 class="process__title">Acompanhamento</h3>
+          <p class="process__text">Atualizações constantes e suporte direto até a resolução final do caso.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ DEPOIMENTOS ============ -->
+  <section class="section section--cream" id="depoimentos">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="badge">Depoimentos</span>
+        <h2 class="section__title">Quem confiou, recomenda</h2>
+      </div>
+
+      <div class="testimonials">
+        <div class="testimonials__track" id="testimonialsTrack">
+          <figure class="testimonial">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <blockquote>
+              "Fui muito bem orientada durante todo o processo de divórcio. Transparência e
+              cuidado do início ao fim."
+            </blockquote>
+            <figcaption>
+              <!-- data-img: images/cliente-1.jpg -->
+              <img src="https://placehold.co/96x96/e7c988/13223a?text=MC" alt="Foto de Mariana C." loading="lazy">
+              <div>
+                <strong>Mariana C.</strong>
+                <span>Direito de Família</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <blockquote>
+              "Resolveu um problema trabalhista que eu já achava perdido. Profissional
+              extremamente competente e direto."
+            </blockquote>
+            <figcaption>
+              <!-- data-img: images/cliente-2.jpg -->
+              <img src="https://placehold.co/96x96/e7c988/13223a?text=RS" alt="Foto de Rafael S." loading="lazy">
+              <div>
+                <strong>Rafael S.</strong>
+                <span>Direito Trabalhista</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <blockquote>
+              "Assessoria essencial para estruturar juridicamente minha empresa. Recomendo
+              de olhos fechados."
+            </blockquote>
+            <figcaption>
+              <!-- data-img: images/cliente-3.jpg -->
+              <img src="https://placehold.co/96x96/e7c988/13223a?text=JP" alt="Foto de João P." loading="lazy">
+              <div>
+                <strong>João P.</strong>
+                <span>Direito Empresarial</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="testimonials__dots" id="testimonialsDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CASOS ============ -->
+  <section class="section" id="casos">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="badge">Trabalhos recentes</span>
+          <h2 class="section__title">Alguns dos meus<br><span class="text-gold-dark">casos de sucesso</span></h2>
+        </div>
+        <p class="section-head__text">
+          Uma amostra de casos e questões jurídicas conduzidos com sucesso em diferentes áreas.
+        </p>
+      </div>
+
+      <div class="cases">
+        <div class="cases__row cases__row--head">
+          <span>Título</span>
+          <span>Categoria</span>
+          <span>Data</span>
+        </div>
+
+        <a href="#contato" class="cases__row">
+          <span class="cases__title">Assessoria Empresarial Completa</span>
+          <span class="cases__tag">Direito Empresarial</span>
+          <span class="cases__date">Nov 2025</span>
+        </a>
+        <a href="#contato" class="cases__row">
+          <span class="cases__title">Reversão de Demissão Sem Justa Causa</span>
+          <span class="cases__tag">Direito Trabalhista</span>
+          <span class="cases__date">Out 2025</span>
+        </a>
+        <a href="#contato" class="cases__row">
+          <span class="cases__title">Guarda Compartilhada Resolvida Amigavelmente</span>
+          <span class="cases__tag">Direito de Família</span>
+          <span class="cases__date">Set 2025</span>
+        </a>
+        <a href="#contato" class="cases__row">
+          <span class="cases__title">Absolvição em Processo Criminal</span>
+          <span class="cases__tag">Direito Criminal</span>
+          <span class="cases__date">Ago 2025</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section--cream" id="faq">
+    <div class="container container--narrow">
+      <div class="section-head section-head--center">
+        <span class="badge">Dúvidas frequentes</span>
+        <h2 class="section__title">Perguntas que você<br><span class="text-gold-dark">pode estar se fazendo</span></h2>
+      </div>
+
+      <div class="accordion" id="accordion">
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            A primeira consulta tem custo?
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p>Não. A primeira consulta é gratuita e serve para entendermos seu caso e
+            avaliarmos, juntos, o melhor caminho a seguir.</p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            Quanto tempo leva um processo?
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p>Cada caso é único. Após a análise inicial, você recebe um prazo estimado
+            realista, com atualizações periódicas ao longo de todo o processo.</p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            Como funciona o pagamento dos honorários?
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p>Os honorários são apresentados de forma clara e transparente antes do
+            início do trabalho, sem surpresas ou taxas ocultas.</p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            Meu caso será mantido em sigilo?
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p>Sim. Toda informação compartilhada é protegida por sigilo profissional,
+            conforme o Código de Ética da OAB.</p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            Posso falar diretamente com o advogado?
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p>Sim, todo o atendimento é feito diretamente comigo, sem intermediários,
+            do primeiro contato até a conclusão do caso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINAL ============ -->
+  <section class="cta-band" id="contato">
+    <div class="container cta-band__inner">
+      <div class="cta-band__text">
+        <span class="badge badge--light">Fale comigo</span>
+        <h2 class="section__title section__title--light">
+          Pronto para resolver<br><span class="text-gold">o seu caso?</span>
+        </h2>
+        <p>
+          Preencha o formulário ou chame diretamente no WhatsApp — a primeira
+          consulta é gratuita e sem compromisso.
+        </p>
+        <a href="tel:+5511999999999" class="cta-band__phone">📞 (11) 99999-9999</a>
+      </div>
+
+      <form class="form" id="contactForm" novalidate>
+        <div class="form__row">
+          <label for="nome" class="form__label">Nome completo</label>
+          <input type="text" id="nome" name="nome" class="form__input" placeholder="Seu nome" autocomplete="name">
+          <span class="form__error" id="erroNome"></span>
+        </div>
+
+        <div class="form__row">
+          <label for="telefone" class="form__label">WhatsApp / Telefone</label>
+          <input type="tel" id="telefone" name="telefone" class="form__input" placeholder="(11) 99999-9999" autocomplete="tel">
+          <span class="form__error" id="erroTelefone"></span>
+        </div>
+
+        <div class="form__row">
+          <label for="area" class="form__label">Área de interesse</label>
+          <select id="area" name="area" class="form__input">
+            <option value="">Selecione uma área</option>
+            <option value="Direito Civil">Direito Civil</option>
+            <option value="Direito Trabalhista">Direito Trabalhista</option>
+            <option value="Direito de Família">Direito de Família</option>
+            <option value="Direito Criminal">Direito Criminal</option>
+            <option value="Direito Empresarial">Direito Empresarial</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+
+        <div class="form__row">
+          <label for="mensagem" class="form__label">Conte brevemente seu caso</label>
+          <textarea id="mensagem" name="mensagem" class="form__input form__input--textarea" rows="4" placeholder="Descreva sua situação..."></textarea>
+          <span class="form__error" id="erroMensagem"></span>
+        </div>
+
+        <button type="submit" class="btn btn--gold btn--block">Enviar e falar no WhatsApp →</button>
+        <p class="form__note" id="formNote" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="brand brand--footer">Dr. André Lima</span>
+      <p>Advocacia estratégica, ética e orientada a resultado.</p>
+      <span class="badge badge--light">🛡️ OAB/SP Nº 123.456</span>
+    </div>
+
+    <div class="footer__col">
+      <h4>Navegação</h4>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Processo</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#faq">Dúvidas</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Contato</h4>
+      <a href="tel:+5511999999999">(11) 99999-9999</a>
+      <a href="mailto:contato@andrelima.adv.br">contato@andrelima.adv.br</a>
+      <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Endereço</h4>
+      <span>Av. Paulista, 1000 — Sala 12</span>
+      <span>São Paulo, SP</span>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <span>© <span id="ano"></span> Dr. André Lima Advocacia. Todos os direitos reservados.</span>
+      <span>OAB/SP Nº 123.456</span>
+    </div>
+  </div>
+</footer>
+
+<script src="./script.js"></script>
+</body>
+</html>

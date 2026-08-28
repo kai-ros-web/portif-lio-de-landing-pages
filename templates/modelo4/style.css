@@ -1,0 +1,794 @@
+/* ============================================================
+   ÍNDICE
+   1. Variáveis (cores, fontes, imagens, espaçamentos) — EDITE AQUI
+   2. Reset e base
+   3. Utilitários (container, botões, régua, revelação)
+   4. Cabeçalho
+   5. Hero
+   6. Seções gerais
+   7. Art. 1 — Sobre
+   8. Art. 2 — Áreas
+   9. Art. 3 — Equipe
+   10. Art. 4 — Método (linha do tempo)
+   11. Art. 5 — Depoimentos
+   12. Art. 6 — Contato
+   13. Rodapé
+   14. Botões flutuantes (WhatsApp / topo)
+   15. Responsivo
+   16. Acessibilidade / redução de movimento
+   ============================================================ */
+
+
+/* ============================================================
+   1. VARIÁVEIS — este é o bloco que você mexe para trocar
+      a identidade visual e as imagens do site.
+   ============================================================ */
+:root{
+
+  /* ---- Cores da marca -------------------------------------- */
+  --c-tinta:        #12213B;   /* azul-marinho profundo — textos, fundo do hero */
+  --c-tinta-suave:   #3E4E6B;  /* azul mais claro — textos secundários sobre fundo escuro */
+  --c-papel:         #F1ECE0;  /* fundo geral das seções claras */
+  --c-papel-forte:    #E8E0CC; /* fundo das seções alternadas */
+  --c-papel-branco:   #FBF9F4; /* cartões sobre o papel */
+  --c-dourado:        #A8842E; /* selo, detalhes, ícones em destaque */
+  --c-dourado-suave:  #D9C48B; /* linhas e realces discretos */
+  --c-vinho:          #6B2E2E; /* botões e destaques de ação (não-WhatsApp) */
+  --c-vinho-escuro:   #4E2020;
+  --c-linha:          rgba(18, 33, 59, .14);   /* hairlines / divisórias */
+  --c-linha-clara:    rgba(241, 236, 224, .22);
+
+  /* Cor oficial do WhatsApp — mantida separada da paleta da marca
+     de propósito, para que o botão continue reconhecível. */
+  --c-whatsapp:        #25D366;
+  --c-whatsapp-escuro: #1DA851;
+
+  /* ---- Tipografia -------------------------------------------- */
+  --fonte-display: "Fraunces", Georgia, serif;      /* títulos */
+  --fonte-texto:   "Public Sans", system-ui, sans-serif; /* corpo do texto */
+  --fonte-rotulo:  "IBM Plex Mono", "Courier New", monospace; /* Art. Xº, legendas */
+
+  /* ---- Imagens — troque as URLs abaixo pelas fotos reais do escritório.
+     Formato recomendado: JPG/WEBP, proporção próxima da indicada.
+     Enquanto não houver imagem, o layout usa um degradê de reserva
+     automaticamente (não fica quebrado). ------------------------- */
+  --img-sobre:     url('assets/geral/sobre.jpg');      /* foto do escritório — proporção ~4:5 */
+  --img-membro-1:  url('assets/equipe/ana-cordeiro.jpg');   /* proporção 1:1 */
+  --img-membro-2:  url('assets/equipe/rafael-martins.jpg'); /* proporção 1:1 */
+  --img-membro-3:  url('assets/equipe/beatriz-salles.jpg'); /* proporção 1:1 */
+  --img-membro-4:  url('assets/equipe/thiago-nunes.jpg');   /* proporção 1:1 */
+
+  /* ---- Layout -------------------------------------------------- */
+  --largura-max: 1180px;
+  --raio:        4px;
+  --raio-grande: 10px;
+  --sombra:      0 12px 30px -14px rgba(18,33,59,.35);
+
+  --dur-rapida: .2s;
+  --dur-media:  .5s;
+}
+
+
+/* ============================================================
+   2. RESET E BASE
+   ============================================================ */
+*, *::before, *::after{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin: 0;
+  background: var(--c-papel);
+  color: var(--c-tinta);
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img{ max-width: 100%; display: block; }
+a{ color: inherit; text-decoration: none; }
+h1, h2, h3, h4{
+  font-family: var(--fonte-display);
+  font-weight: 600;
+  line-height: 1.12;
+  margin: 0 0 .5em;
+  letter-spacing: -.01em;
+}
+p{ margin: 0 0 1em; }
+ul, ol{ margin: 0; padding: 0; list-style: none; }
+button{ font: inherit; cursor: pointer; }
+input, select, textarea{ font: inherit; }
+
+.pular-conteudo{
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--c-tinta);
+  color: var(--c-papel);
+  padding: .8em 1.2em;
+  z-index: 200;
+}
+.pular-conteudo:focus{ left: 1rem; top: 1rem; }
+
+:focus-visible{
+  outline: 2px solid var(--c-dourado);
+  outline-offset: 3px;
+}
+
+
+/* ============================================================
+   3. UTILITÁRIOS
+   ============================================================ */
+.container{
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.botao{
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  padding: .85em 1.5em;
+  border-radius: var(--raio);
+  font-weight: 600;
+  font-size: .95rem;
+  border: 1px solid transparent;
+  transition: transform var(--dur-rapida) ease, background var(--dur-rapida) ease, box-shadow var(--dur-rapida) ease;
+  white-space: nowrap;
+}
+.botao:hover{ transform: translateY(-2px); }
+
+.botao--whatsapp{
+  background: var(--c-whatsapp);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(37,211,102,.55);
+}
+
+.botao--whatsapp .btn__icon {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.botao--whatsapp:hover{ background: var(--c-whatsapp-escuro); }
+
+.botao--fantasma{
+  background: transparent;
+  color: var(--c-tinta);
+  border-color: var(--c-linha);
+}
+.botao--fantasma:hover{ border-color: var(--c-tinta); }
+
+.botao--sm{ padding: .55em 1.1em; font-size: .85rem; }
+.botao--bloco{ width: 100%; justify-content: center; }
+
+.icone-whatsapp{ width: 1.15em; height: 1.15em; fill: currentColor; flex-shrink: 0; }
+
+.artigo-rotulo{
+  font-family: var(--fonte-rotulo);
+  font-size: .8rem;
+  letter-spacing: .12em;
+  color: var(--c-dourado);
+  margin: 0 0 .5em;
+}
+.artigo-rotulo--claro{ color: var(--c-dourado-suave); }
+
+.regua{
+  width: 56px;
+  height: 3px;
+  background: var(--c-dourado);
+  margin: .6em 0 1.2em;
+}
+.regua--clara{ background: var(--c-dourado-suave); }
+
+.olho{
+  font-family: var(--fonte-rotulo);
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--c-vinho);
+  margin: 0 0 1em;
+}
+
+/* Revelação suave ao rolar a página (classe alternada via JS) */
+.reveal{
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--dur-media) ease, transform var(--dur-media) ease;
+}
+.reveal.em-vista{
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ============================================================
+   4. CABEÇALHO
+   ============================================================ */
+.cabecalho{
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(241, 236, 224, .9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--c-linha);
+}
+.cabecalho__linha{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: .85rem;
+}
+
+.marca{ display: flex; align-items: center; gap: .7rem; }
+.marca__selo{
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c-dourado);
+  color: var(--c-tinta);
+  font-family: var(--fonte-rotulo);
+  font-weight: 500;
+  font-size: .85rem;
+  flex-shrink: 0;
+}
+.marca__texto{ display: flex; flex-direction: column; line-height: 1.2; }
+.marca__nome{ font-family: var(--fonte-display); font-weight: 600; font-size: 1.05rem; }
+.marca__sub{ font-size: .7rem; letter-spacing: .06em; color: var(--c-tinta-suave); text-transform: uppercase; }
+
+.nav{ display: flex; gap: 1.6rem; }
+.nav a{
+  font-size: .92rem;
+  font-weight: 500;
+  display: flex;
+  align-items: baseline;
+  gap: .4em;
+  padding-block: .3em;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--dur-rapida) ease, color var(--dur-rapida) ease;
+}
+.nav a:hover{ border-color: var(--c-dourado); }
+.nav__num{
+  font-family: var(--fonte-rotulo);
+  font-size: .72rem;
+  color: var(--c-dourado);
+}
+
+.cabecalho__acoes{ display: flex; align-items: center; gap: .9rem; }
+
+.menu-toggle{
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid var(--c-linha);
+  border-radius: var(--raio);
+}
+.menu-toggle span{
+  width: 18px;
+  height: 2px;
+  background: var(--c-tinta);
+  margin-inline: auto;
+  transition: transform var(--dur-rapida) ease, opacity var(--dur-rapida) ease;
+}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2){ opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+
+/* ============================================================
+   5. HERO
+   ============================================================ */
+.hero{
+  padding-block: clamp(3rem, 7vw, 6rem);
+  overflow: hidden;
+}
+.hero__grid{
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.hero__titulo{
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+}
+.hero__titulo--marcado{
+  color: var(--c-vinho);
+  font-style: italic;
+}
+.hero__desc{
+  max-width: 46ch;
+  color: var(--c-tinta-suave);
+  font-size: 1.05rem;
+}
+.hero__acoes{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block: 1.8rem 2.6rem;
+}
+
+.hero__stats{
+  display: flex;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--c-linha);
+}
+.hero__stats dt{
+  font-family: var(--fonte-display);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--c-vinho);
+}
+.hero__stats dd{
+  margin: 0;
+  font-size: .8rem;
+  color: var(--c-tinta-suave);
+  letter-spacing: .02em;
+}
+
+/* --- Visual do dossiê + selo (elemento-assinatura da página) --- */
+.hero__visual{
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 340px;
+}
+.dossie{ position: relative; width: min(340px, 80vw); aspect-ratio: 1/1; }
+.dossie__folha{
+  position: absolute;
+  inset: 0;
+  border-radius: var(--raio-grande);
+  border: 1px solid var(--c-linha);
+  background: var(--c-papel-branco);
+  box-shadow: var(--sombra);
+}
+.dossie__folha--1{ transform: rotate(-4deg); padding: 2.2rem; display: flex; flex-direction: column; gap: .7rem; justify-content: center; }
+.dossie__folha--2{ transform: rotate(3deg) translate(6%, 4%); background: var(--c-papel-forte); }
+.dossie__folha--3{ transform: rotate(-9deg) translate(-4%, 6%); background: var(--c-papel); }
+.dossie__linha{ display: block; height: 8px; border-radius: 2px; background: var(--c-linha); }
+.dossie__linha:nth-child(1){ width: 70%; }
+.dossie__linha:nth-child(2){ width: 90%; }
+.dossie__linha--curta{ width: 40%; background: var(--c-dourado-suave); }
+
+.selo-oficial{
+  position: absolute;
+  bottom: -8%;
+  right: -10%;
+  width: 46%;
+  aspect-ratio: 1/1;
+  filter: drop-shadow(0 10px 18px rgba(18,33,59,.25));
+  animation: girar 34s linear infinite;
+}
+.selo-oficial__svg{ width: 100%; height: 100%; }
+.selo-oficial__aro{ fill: var(--c-papel-branco); stroke: var(--c-dourado); stroke-width: 1.4; }
+.selo-oficial__aro--fino{ fill: none; stroke-width: 1; }
+.selo-oficial__texto{
+  font-family: var(--fonte-rotulo);
+  font-size: 9.5px;
+  letter-spacing: .05em;
+  fill: var(--c-tinta);
+}
+.selo-oficial__sigla{
+  font-family: var(--fonte-display);
+  font-size: 30px;
+  font-weight: 600;
+  fill: var(--c-vinho);
+  text-anchor: middle;
+  animation: contragirar 34s linear infinite;
+  transform-origin: 100px 100px;
+}
+.selo-oficial__linha2{
+  font-family: var(--fonte-rotulo);
+  font-size: 8px;
+  letter-spacing: .18em;
+  fill: var(--c-tinta-suave);
+  text-anchor: middle;
+  animation: contragirar 34s linear infinite;
+  transform-origin: 100px 100px;
+}
+@keyframes girar{ to{ transform: rotate(360deg); } }
+@keyframes contragirar{ to{ transform: rotate(-360deg); } }
+
+
+/* ============================================================
+   6. SEÇÕES GERAIS
+   ============================================================ */
+.secao{ padding-block: clamp(3.5rem, 7vw, 6rem); }
+.secao--alt{ background: var(--c-papel-forte); }
+.secao--escura{
+  background: var(--c-tinta);
+  color: var(--c-papel);
+}
+.titulo-claro{ color: var(--c-papel); }
+
+.secao__cabecalho{ margin-bottom: 2.6rem; max-width: 60ch; }
+.secao__cabecalho--centro{ margin-inline: auto; text-align: center; }
+.secao__cabecalho--centro .regua{ margin-inline: auto; }
+.secao__intro{ color: var(--c-tinta-suave); font-size: 1.05rem; }
+.secao--escura .secao__intro{ color: var(--c-dourado-suave); }
+
+.secao__grid{ display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
+
+
+/* ============================================================
+   7. ART. 1 — SOBRE
+   ============================================================ */
+.secao__grid--sobre{
+  grid-template-columns: .55fr 1fr .75fr;
+  align-items: start;
+}
+.paragrafo-grande{
+  font-size: 1.2rem;
+  font-family: var(--fonte-display);
+  font-weight: 400;
+  line-height: 1.45;
+}
+.lista-principios{ margin-top: 2rem; display: flex; flex-direction: column; gap: 1.3rem; }
+.lista-principios li{ display: flex; gap: 1rem; }
+.lista-principios__num{
+  font-family: var(--fonte-rotulo);
+  color: var(--c-dourado);
+  font-size: .85rem;
+  padding-top: .2em;
+  flex-shrink: 0;
+}
+.lista-principios p{ margin: .2em 0 0; color: var(--c-tinta-suave); font-size: .95rem; }
+
+.sobre__foto{
+  aspect-ratio: 4/5;
+  border-radius: var(--raio-grande);
+  background-image: var(--img), linear-gradient(160deg, var(--c-tinta), var(--c-vinho-escuro));
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--sombra);
+}
+
+
+/* ============================================================
+   8. ART. 2 — ÁREAS
+   ============================================================ */
+.grade-areas{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.cartao-area{
+  background: var(--c-papel-branco);
+  border: 1px solid var(--c-linha);
+  border-radius: var(--raio-grande);
+  padding: 2rem 1.7rem;
+  transition: transform var(--dur-rapida) ease, box-shadow var(--dur-rapida) ease, border-color var(--dur-rapida) ease;
+}
+.cartao-area:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--sombra);
+  border-color: var(--c-dourado-suave);
+}
+.cartao-area__icone{
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--c-papel-forte);
+  margin-bottom: 1.1rem;
+}
+.cartao-area__icone svg{
+  width: 22px; height: 22px;
+  fill: none;
+  stroke: var(--c-vinho);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cartao-area h3{ font-size: 1.1rem; margin-bottom: .4em; }
+.cartao-area p{ color: var(--c-tinta-suave); font-size: .92rem; margin: 0; }
+
+
+/* ============================================================
+   9. ART. 3 — EQUIPE
+   ============================================================ */
+.grade-equipe{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem;
+}
+.cartao-membro{ text-align: center; }
+.cartao-membro__foto{
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  margin: 0 auto 1.1rem;
+  width: min(160px, 70%);
+  background-image: var(--img), linear-gradient(150deg, var(--c-vinho), var(--c-tinta));
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--sombra);
+  position: relative;
+}
+/* Iniciais aparecem como reserva; some automaticamente se a foto carregar por cima */
+.cartao-membro__foto::after{
+  content: attr(data-iniciais);
+  font-family: var(--fonte-display);
+  color: var(--c-papel);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.cartao-membro h3{ font-size: 1.05rem; margin-bottom: .15em; }
+.cartao-membro__cargo{ font-size: .88rem; color: var(--c-vinho); margin: 0 0 .3em; }
+.cartao-membro__oab{ font-family: var(--fonte-rotulo); font-size: .75rem; color: var(--c-tinta-suave); margin: 0; }
+
+
+/* ============================================================
+   10. ART. 4 — MÉTODO / LINHA DO TEMPO
+   ============================================================ */
+.linha-tempo{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  counter-reset: passo;
+  position: relative;
+}
+.linha-tempo li{
+  position: relative;
+  padding-top: 2rem;
+  border-top: 1px solid var(--c-linha-clara);
+}
+.linha-tempo__marco{
+  display: inline-block;
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--c-dourado-suave);
+  margin-bottom: .6rem;
+}
+.linha-tempo h3{ color: var(--c-papel); font-size: 1.1rem; margin-bottom: .4em; }
+.linha-tempo p{ color: rgba(241,236,224,.72); font-size: .92rem; margin: 0; }
+
+
+/* ============================================================
+   11. ART. 5 — DEPOIMENTOS
+   ============================================================ */
+.carrossel{ max-width: 720px; margin-inline: auto; text-align: center; }
+.carrossel__trilho{
+  display: flex;
+  overflow: hidden;
+}
+.depoimento{
+  flex: 0 0 100%;
+  margin: 0;
+  padding: 0 1rem;
+  transition: opacity var(--dur-media) ease;
+}
+.depoimento p{
+  font-family: var(--fonte-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.5;
+}
+.depoimento footer{
+  margin-top: 1rem;
+  font-family: var(--fonte-rotulo);
+  font-size: .8rem;
+  color: var(--c-vinho);
+}
+.carrossel__controles{ display: flex; justify-content: center; gap: .6rem; margin-top: 1.6rem; }
+.carrossel__ponto{
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--c-linha);
+  border: none;
+  padding: 0;
+  transition: background var(--dur-rapida) ease, transform var(--dur-rapida) ease;
+}
+.carrossel__ponto.ativo{ background: var(--c-dourado); transform: scale(1.3); }
+
+
+/* ============================================================
+   12. ART. 6 — CONTATO
+   ============================================================ */
+.secao__grid--contato{ grid-template-columns: .8fr 1fr; }
+.lista-contato{ display: flex; flex-direction: column; gap: 1.1rem; margin-top: 1.5rem; }
+.lista-contato li{ display: flex; flex-direction: column; gap: .1rem; }
+.lista-contato strong{
+  font-family: var(--fonte-rotulo);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--c-dourado);
+}
+
+.formulario{
+  background: var(--c-papel-branco);
+  border: 1px solid var(--c-linha);
+  border-radius: var(--raio-grande);
+  padding: clamp(1.6rem, 4vw, 2.4rem);
+  box-shadow: var(--sombra);
+}
+.campo{ margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: .4rem; }
+.campo label{ font-size: .85rem; font-weight: 600; }
+.campo input, .campo select, .campo textarea{
+  padding: .75em .9em;
+  border-radius: var(--raio);
+  border: 1px solid var(--c-linha);
+  background: var(--c-papel);
+  resize: vertical;
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus{
+  border-color: var(--c-dourado);
+}
+.formulario__nota{
+  margin: .9em 0 0;
+  font-size: .78rem;
+  color: var(--c-tinta-suave);
+  text-align: center;
+}
+
+
+/* ============================================================
+   13. RODAPÉ
+   ============================================================ */
+.rodape{
+  background: var(--c-tinta);
+  color: var(--c-papel);
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+}
+.rodape__grade{
+  display: grid;
+  grid-template-columns: 1.3fr repeat(3, .8fr);
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--c-linha-clara);
+}
+.rodape__marca .marca__selo{ border-color: var(--c-dourado-suave); color: var(--c-papel); margin-bottom: .8rem; }
+.rodape__marca p{ margin: 0 0 .3em; font-size: .92rem; }
+.rodape__oab{ color: var(--c-dourado-suave); font-size: .8rem !important; }
+
+.rodape h4{
+  color: var(--c-papel);
+  font-family: var(--fonte-rotulo);
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.rodape a, .rodape span{
+  display: block;
+  color: rgba(241,236,224,.75);
+  font-size: .9rem;
+  margin-bottom: .6em;
+  transition: color var(--dur-rapida) ease;
+}
+.rodape a:hover{ color: var(--c-dourado-suave); }
+
+.rodape__base{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-block: 1.6rem;
+  font-size: .8rem;
+  color: rgba(241,236,224,.6);
+}
+.rodape__base p{ margin: 0; }
+
+
+/* ============================================================
+   14. BOTÕES FLUTUANTES
+   ============================================================ */
+.whatsapp-flutuante{
+  position: fixed;
+  right: clamp(1rem, 4vw, 2rem);
+  bottom: clamp(1rem, 4vw, 2rem);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--c-whatsapp);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 14px 28px -10px rgba(37,211,102,.6);
+  z-index: 90;
+  transition: transform var(--dur-rapida) ease;
+}
+.whatsapp-flutuante:hover{ transform: scale(1.07); }
+.whatsapp-flutuante .btn__icon { font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0; }
+.whatsapp-flutuante__anel{
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--c-whatsapp);
+  animation: pulsar 2.4s ease-out infinite;
+}
+@keyframes pulsar{
+  0%{ transform: scale(1); opacity: .7; }
+  100%{ transform: scale(1.6); opacity: 0; }
+}
+
+.topo-flutuante{
+  position: fixed;
+  left: clamp(1rem, 4vw, 2rem);
+  bottom: clamp(1rem, 4vw, 2rem);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--c-linha);
+  background: var(--c-papel-branco);
+  color: var(--c-tinta);
+  box-shadow: var(--sombra);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity var(--dur-rapida) ease, transform var(--dur-rapida) ease;
+}
+.topo-flutuante.visivel{ opacity: 1; pointer-events: auto; transform: none; }
+
+
+/* ============================================================
+   15. RESPONSIVO
+   ============================================================ */
+@media (max-width: 980px){
+  .nav{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--c-papel);
+    border-bottom: 1px solid var(--c-linha);
+    flex-direction: column;
+    gap: 0;
+    padding: .5rem 1.5rem 1rem;
+    display: none;
+  }
+  .nav.aberto{ display: flex; }
+  .nav a{ padding-block: .8em; border-bottom: 1px solid var(--c-linha); }
+  .menu-toggle{ display: flex; }
+
+  .hero__grid{ grid-template-columns: 1fr; }
+  .hero__visual{ order: -1; min-height: 260px; }
+  .dossie{ width: min(280px, 70vw); }
+
+  .secao__grid--sobre{ grid-template-columns: 1fr; }
+  .sobre__foto{ order: -1; max-width: 360px; margin-inline: auto; width: 100%; }
+
+  .grade-areas{ grid-template-columns: repeat(2, 1fr); }
+  .grade-equipe{ grid-template-columns: repeat(2, 1fr); }
+  .linha-tempo{ grid-template-columns: repeat(2, 1fr); }
+
+  .secao__grid--contato{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px){
+  .cabecalho__acoes .botao--sm span{ display: none; }
+  .grade-areas{ grid-template-columns: 1fr; }
+  .grade-equipe{ grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+  .linha-tempo{ grid-template-columns: 1fr; gap: 1.6rem; }
+  .hero__stats{ gap: 1.6rem; flex-wrap: wrap; }
+  .rodape__grade{ grid-template-columns: 1fr 1fr; }
+}
+
+
+/* ============================================================
+   16. ACESSIBILIDADE / REDUÇÃO DE MOVIMENTO
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *, *::before, *::after{
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .reveal{ opacity: 1; transform: none; }
+}

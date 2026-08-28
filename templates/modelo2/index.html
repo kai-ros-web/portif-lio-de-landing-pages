@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duarte Advocacia — Direito Civil, Empresarial e de Família</title>
+  <meta name="description"
+    content="Advocacia cível, empresarial e de família com atendimento direto pelo WhatsApp. Fale agora com a Dra. Camila Duarte.">
+
+  <!-- ======================================================
+     FONTES — troque aqui se quiser usar outras famílias.
+     Lembre-se de trocar também as variáveis --font-* no style.css
+====================================================== -->
+  <!-- Adicione no <head> -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+  <!-- Botão flutuante do WhatsApp — sempre visível -->
+  <a href="#" id="whatsapp-float" class="whatsapp-float"
+    data-wa-message="Olá! Encontrei o site da Duarte Advocacia e gostaria de uma orientação sobre o meu caso."
+    aria-label="Falar no WhatsApp">
+    <i class="fab fa-whatsapp btn__icon" aria-hidden="true"></i>
+    <span class="whatsapp-float__label">WhatsApp</span>
+  </a>
+
+  <!-- ======================================================
+     CABEÇALHO
+====================================================== -->
+  <header class="site-header" id="topo">
+    <div class="wrap header__inner">
+      <a href="#topo" class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <!-- IMAGEM: troque este SVG por <img src="assets/logo.svg" class="brand__mark" alt=""> se tiver um logo pronto -->
+          <svg viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="20" y1="11" x2="20" y2="29" stroke="currentColor" stroke-width="1.4" />
+            <line x1="12" y1="15" x2="28" y2="15" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="12" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="28" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+        </span>
+        <span class="brand__text">Duarte<em>Advocacia</em></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="#areas">Áreas</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#como-funciona">Atendimento</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a href="#" class="btn btn--seal btn--sm js-whatsapp"
+        data-wa-message="Olá! Vim pelo site e gostaria de falar sobre o meu caso.">Falar no WhatsApp</a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ======================================================
+       HERO — ART. 1º
+  ====================================================== -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy reveal">
+          <p class="eyebrow">Termo de apresentação <span class="eyebrow__num">— Art. 1º</span></p>
+          <h1 class="hero__title">Toda causa tem uma linha de defesa.<br>A sua já começa aqui.</h1>
+          <p class="hero__lead">Advocacia cível, empresarial, de família e do consumidor, com atendimento direto — sem
+            intermediários, sem juridiquês e sem promessas vazias.</p>
+
+          <div class="hero__actions">
+            <a href="#" class="btn btn--seal js-whatsapp"
+              data-wa-message="Olá! Gostaria de falar sobre o meu caso agora.">
+              <i class="fab fa-whatsapp btn__icon" aria-hidden="true"></i>
+              Falar no WhatsApp agora
+            </a>
+            <a href="#areas" class="btn btn--ghost">Ver áreas de atuação</a>
+          </div>
+
+          <dl class="hero__stats">
+            <div>
+              <dt>OAB/SP</dt>
+              <dd>000.000</dd>
+            </div>
+            <div>
+              <dt>Atuação</dt>
+              <dd>12+ anos</dd>
+            </div>
+            <div>
+              <dt>Casos conduzidos</dt>
+              <dd>300+</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__figure reveal" style="--delay:.15s">
+          <div class="photo-frame">
+            <!-- IMAGEM PRINCIPAL: substitua todo o conteúdo de .photo-frame__placeholder por:
+               <img src="assets/foto-advogada.jpg" alt="Dra. Camila Duarte" class="photo-frame__img"> -->
+            <div class="photo-frame__placeholder" aria-hidden="true">
+              <svg viewBox="0 0 300 360">
+                <rect x="0" y="0" width="300" height="360" fill="var(--paper-alt)" />
+                <circle cx="150" cy="140" r="62" fill="var(--paper-line)" />
+                <path d="M60 340c8-70 45-118 90-118s82 48 90 118" fill="var(--paper-line)" />
+              </svg>
+            </div>
+            <span class="photo-frame__corner photo-frame__corner--tl"></span>
+            <span class="photo-frame__corner photo-frame__corner--br"></span>
+          </div>
+
+          <div class="seal seal--hero" aria-hidden="true">
+            <svg viewBox="0 0 200 200" class="seal__svg">
+              <defs>
+                <path id="sealCurveHero" d="M 26 100 A 74 74 0 1 1 174 100" />
+              </defs>
+              <circle cx="100" cy="100" r="92" class="seal__ring-outer" />
+              <circle cx="100" cy="100" r="76" class="seal__ring-inner" />
+              <text class="seal__text">
+                <textPath href="#sealCurveHero" startOffset="50%" text-anchor="middle">DUARTE ADVOCACIA · DESDE 2012 ·
+                </textPath>
+              </text>
+              <g class="seal__icon" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="100" y1="62" x2="100" y2="138" />
+                <line x1="72" y1="82" x2="128" y2="82" />
+                <path d="M60 82 a12 16 0 0 0 24 0" fill="none" />
+                <path d="M116 82 a12 16 0 0 0 24 0" fill="none" />
+                <line x1="86" y1="138" x2="114" y2="138" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+       ÁREAS DE ATUAÇÃO — ART. 2º
+  ====================================================== -->
+    <section class="section" id="areas">
+      <div class="wrap">
+        <p class="eyebrow reveal">Art. 2º <span class="eyebrow__num">— Áreas de atuação</span></p>
+        <h2 class="section__title reveal">Onde eu posso ajudar</h2>
+
+        <div class="cards-grid">
+
+          <article class="area-card reveal">
+            <svg class="area-card__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="10" y="6" width="28" height="36" rx="1" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <line x1="16" y1="16" x2="32" y2="16" stroke="currentColor" stroke-width="1.6" />
+              <line x1="16" y1="23" x2="32" y2="23" stroke="currentColor" stroke-width="1.6" />
+              <line x1="16" y1="30" x2="26" y2="30" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <h3>Direito Civil</h3>
+            <p>Contratos, indenizações, cobranças e disputas patrimoniais conduzidas com estratégia clara do início ao
+              fim.</p>
+            <a href="#" class="area-card__link js-whatsapp"
+              data-wa-message="Olá! Gostaria de tirar uma dúvida sobre Direito Civil.">Consultar sobre este tema <span
+                aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="area-card reveal" style="--delay:.06s">
+            <svg class="area-card__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 8 8 16v6c0 12 7 20 16 22 9-2 16-10 16-22v-6L24 8z" fill="none" stroke="currentColor"
+                stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M24 22c-3 0-5 2-5 4.5S21 30 24 30s5 2 5 4.5S27 39 24 39" fill="none" stroke="currentColor"
+                stroke-width="1.6" />
+            </svg>
+            <h3>Direito de Família</h3>
+            <p>Divórcio, guarda, pensão e partilha de bens tratados com cuidado e discrição em um momento delicado.</p>
+            <a href="#" class="area-card__link js-whatsapp"
+              data-wa-message="Olá! Gostaria de tirar uma dúvida sobre Direito de Família.">Consultar sobre este tema
+              <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="area-card reveal" style="--delay:.12s">
+            <svg class="area-card__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="8" y="18" width="32" height="20" rx="1" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="M17 18v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4" fill="none" stroke="currentColor"
+                stroke-width="1.6" />
+              <line x1="8" y1="27" x2="40" y2="27" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <h3>Direito Empresarial</h3>
+            <p>Constituição de sociedades, contratos comerciais, recuperação de crédito e prevenção de litígios para o
+              seu negócio.</p>
+            <a href="#" class="area-card__link js-whatsapp"
+              data-wa-message="Olá! Gostaria de tirar uma dúvida sobre Direito Empresarial.">Consultar sobre este tema
+              <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="area-card reveal" style="--delay:.18s">
+            <svg class="area-card__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 6c6 4 10 5 14 5v13c0 10-6 16-14 18-8-2-14-8-14-18V11c4 0 8-1 14-5z" fill="none"
+                stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M18 24l4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            <h3>Direito do Consumidor</h3>
+            <p>Produtos e serviços não entregues, cobranças indevidas e negativações injustas — resolvidos com respaldo
+              legal.</p>
+            <a href="#" class="area-card__link js-whatsapp"
+              data-wa-message="Olá! Gostaria de tirar uma dúvida sobre Direito do Consumidor.">Consultar sobre este tema
+              <span aria-hidden="true">→</span></a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+       SOBRE — ART. 3º
+  ====================================================== -->
+    <section class="section section--alt" id="sobre">
+      <div class="wrap about__grid">
+        <div class="about__figure reveal">
+          <div class="photo-frame photo-frame--sm">
+            <!-- IMAGEM: substitua por <img src="assets/foto-sobre.jpg" alt="Dra. Camila Duarte em seu escritório" class="photo-frame__img"> -->
+            <div class="photo-frame__placeholder" aria-hidden="true">
+              <svg viewBox="0 0 300 360">
+                <rect x="0" y="0" width="300" height="360" fill="var(--paper-alt)" />
+                <circle cx="150" cy="140" r="62" fill="var(--paper-line)" />
+                <path d="M60 340c8-70 45-118 90-118s82 48 90 118" fill="var(--paper-line)" />
+              </svg>
+            </div>
+            <span class="photo-frame__corner photo-frame__corner--tl"></span>
+            <span class="photo-frame__corner photo-frame__corner--br"></span>
+          </div>
+        </div>
+
+        <div class="about__copy reveal" style="--delay:.1s">
+          <p class="eyebrow">Art. 3º <span class="eyebrow__num">— Sobre a advogada</span></p>
+          <h2 class="section__title">Dra. Camila Duarte</h2>
+          <p class="about__quote">"Direito bom é aquele que a pessoa entende — não o que só o advogado entende."</p>
+          <p>Formada pela Faculdade de Direito de São Paulo e com mais de uma década de atuação, conduzo cada processo
+            com a mesma pergunta em mente: o que essa pessoa precisa entender e decidir agora? Atendo pessoas físicas e
+            pequenas empresas em causas cíveis, empresariais, de família e de consumo, sempre com retorno rápido e
+            linguagem direta.</p>
+
+          <ul class="chip-list">
+            <li>OAB/SP 000.000</li>
+            <li>12+ anos de atuação</li>
+            <li>300+ casos conduzidos</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+       COMO FUNCIONA — ART. 4º
+  ====================================================== -->
+    <section class="section" id="como-funciona">
+      <div class="wrap">
+        <p class="eyebrow reveal">Art. 4º <span class="eyebrow__num">— Como funciona o atendimento</span></p>
+        <h2 class="section__title reveal">Do primeiro contato à solução</h2>
+
+        <ol class="steps">
+          <li class="steps__item reveal">
+            <span class="steps__num">1</span>
+            <h3>Contato inicial</h3>
+            <p>Você me chama no WhatsApp e conta, em poucas palavras, o que está acontecendo.</p>
+          </li>
+          <li class="steps__item reveal" style="--delay:.08s">
+            <span class="steps__num">2</span>
+            <h3>Análise do caso</h3>
+            <p>Reviso a situação e os documentos disponíveis para entender os caminhos possíveis.</p>
+          </li>
+          <li class="steps__item reveal" style="--delay:.16s">
+            <span class="steps__num">3</span>
+            <h3>Estratégia jurídica</h3>
+            <p>Apresento um plano de ação claro, com prazos e custos definidos antes de começar.</p>
+          </li>
+          <li class="steps__item reveal" style="--delay:.24s">
+            <span class="steps__num">4</span>
+            <h3>Acompanhamento</h3>
+            <p>Conduzo o processo com atualizações periódicas até a solução do seu caso.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================================================
+       DEPOIMENTOS — ART. 5º
+  ====================================================== -->
+    <section class="section section--alt" id="depoimentos">
+      <div class="wrap">
+        <p class="eyebrow reveal">Art. 5º <span class="eyebrow__num">— Depoimentos</span></p>
+        <h2 class="section__title reveal">O que dizem os clientes</h2>
+
+        <div class="carousel reveal" id="carousel">
+          <div class="carousel__track" id="carousel-track">
+
+            <figure class="testimonial">
+              <span class="testimonial__mark" aria-hidden="true">“</span>
+              <blockquote>A Dra. Camila resolveu em três meses uma questão de herança que estava parada havia anos.
+                Explicou cada etapa sem juridiquês.</blockquote>
+              <figcaption>Marina T. — Direito Civil</figcaption>
+            </figure>
+
+            <figure class="testimonial">
+              <span class="testimonial__mark" aria-hidden="true">“</span>
+              <blockquote>Conduziu meu divórcio com muita seriedade e respeito pelo momento difícil que eu estava
+                vivendo. Me senti amparada do início ao fim.</blockquote>
+              <figcaption>Roberta A. — Direito de Família</figcaption>
+            </figure>
+
+            <figure class="testimonial">
+              <span class="testimonial__mark" aria-hidden="true">“</span>
+              <blockquote>Formalizamos o contrato social da empresa em tempo recorde. Resposta rápida sempre que
+                precisei tirar dúvidas pelo WhatsApp.</blockquote>
+              <figcaption>Diego S. — Direito Empresarial</figcaption>
+            </figure>
+
+            <figure class="testimonial">
+              <span class="testimonial__mark" aria-hidden="true">“</span>
+              <blockquote>Consegui reverter uma cobrança indevida que já estava me trazendo prejuízo há meses. Recomendo
+                de olhos fechados.</blockquote>
+              <figcaption>Paula M. — Direito do Consumidor</figcaption>
+            </figure>
+
+          </div>
+
+          <div class="carousel__controls">
+            <button class="carousel__arrow" id="carousel-prev" aria-label="Depoimento anterior">‹</button>
+            <div class="carousel__dots" id="carousel-dots"></div>
+            <button class="carousel__arrow" id="carousel-next" aria-label="Próximo depoimento">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+       FAQ — ART. 6º
+  ====================================================== -->
+    <section class="section" id="faq">
+      <div class="wrap wrap--narrow">
+        <p class="eyebrow reveal">Art. 6º <span class="eyebrow__num">— Perguntas frequentes</span></p>
+        <h2 class="section__title reveal">Dúvidas comuns</h2>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              A primeira conversa tem custo?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Não. A conversa inicial pelo WhatsApp serve para entender o seu caso e explicar como posso ajudar — sem
+                compromisso.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Atende clientes de outras cidades?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Sim. Grande parte do atendimento é feito remotamente, por videochamada e WhatsApp, com reuniões
+                presenciais quando necessário.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Quanto tempo demora um processo?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Varia conforme a complexidade e a área do direito. Na análise inicial, apresento uma estimativa
+                realista de prazos para o seu caso específico.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Como funcionam os honorários?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Os valores são definidos após a análise do caso e apresentados por escrito antes do início dos
+                trabalhos — sem surpresas no meio do caminho.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Posso enviar documentos pelo WhatsApp?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Sim. Fotos e PDFs de documentos podem ser enviados diretamente pelo WhatsApp para agilizar a análise
+                inicial do seu caso.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+       CONTATO — ART. 7º
+  ====================================================== -->
+    <section class="section section--dark" id="contato">
+      <div class="wrap contact__grid">
+        <div class="reveal">
+          <p class="eyebrow eyebrow--light">Art. 7º <span class="eyebrow__num">— Fale comigo</span></p>
+          <h2 class="section__title section__title--light">Vamos conversar sobre o seu caso</h2>
+          <p class="contact__lead">Chame agora no WhatsApp e receba uma orientação inicial sobre a sua situação — de
+            forma direta e sem compromisso.</p>
+
+          <ul class="contact-info">
+            <li><span>Telefone / WhatsApp</span><strong>(11) 99999-9999</strong></li>
+            <li><span>E-mail</span><strong>contato@duarteadvocacia.com.br</strong></li>
+            <li><span>Endereço</span><strong>Av. Paulista, 000 — São Paulo, SP</strong></li>
+            <li><span>Atendimento</span><strong>Seg. a sex., 9h às 18h</strong></li>
+          </ul>
+        </div>
+
+        <div class="contact-card reveal" style="--delay:.1s">
+          <div class="seal seal--card" aria-hidden="true">
+            <svg viewBox="0 0 200 200" class="seal__svg">
+              <defs>
+                <path id="sealCurveCard" d="M 26 100 A 74 74 0 1 1 174 100" />
+              </defs>
+              <circle cx="100" cy="100" r="92" class="seal__ring-outer" />
+              <circle cx="100" cy="100" r="76" class="seal__ring-inner" />
+              <text class="seal__text">
+                <textPath href="#sealCurveCard" startOffset="50%" text-anchor="middle">DUARTE ADVOCACIA · DESDE 2012 ·
+                </textPath>
+              </text>
+              <g class="seal__icon" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="100" y1="62" x2="100" y2="138" />
+                <line x1="72" y1="82" x2="128" y2="82" />
+                <path d="M60 82 a12 16 0 0 0 24 0" fill="none" />
+                <path d="M116 82 a12 16 0 0 0 24 0" fill="none" />
+                <line x1="86" y1="138" x2="114" y2="138" />
+              </g>
+            </svg>
+          </div>
+          <h3>Atendimento imediato</h3>
+          <p>Resposta em poucas horas, em dias úteis.</p>
+          <a href="#" class="btn btn--seal btn--full js-whatsapp"
+            data-wa-message="Olá! Gostaria de agendar uma conversa sobre o meu caso.">
+            <i class="fab fa-whatsapp btn__icon" aria-hidden="true"></i>
+            Iniciar conversa no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================
+     RODAPÉ
+====================================================== -->
+  <footer class="site-footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="20" y1="11" x2="20" y2="29" stroke="currentColor" stroke-width="1.4" />
+            <line x1="12" y1="15" x2="28" y2="15" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="12" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="28" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+        </span>
+        <div>
+          <p class="footer__name">Dra. Camila Duarte</p>
+          <p class="footer__oab">OAB/SP 000.000</p>
+        </div>
+      </div>
+
+      <nav class="footer__links" aria-label="Links do rodapé">
+        <a href="#areas">Áreas</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <p class="footer__disclaimer">Este site tem caráter informativo e não substitui uma consulta jurídica. Cada caso
+        deve ser analisado individualmente.</p>
+
+      <p class="footer__copy">© <span id="year"></span> Duarte Advocacia. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>

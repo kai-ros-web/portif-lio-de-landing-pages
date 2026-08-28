@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cordeiro Martins Advogados Associados</title>
+<meta name="description" content="Sociedade de advogados associados. Assessoria jurídica com rigor técnico em direito civil, trabalhista, empresarial, família, tributário e do consumidor.">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<a class="pular-conteudo" href="#inicio">Pular para o conteúdo</a>
+
+<!-- marca d'água decorativa, repetida em diagonal atrás do hero -->
+<div class="marca-dagua" aria-hidden="true">
+  <span>ADVOCACIA&nbsp;&nbsp;&nbsp;</span><span>ADVOCACIA&nbsp;&nbsp;&nbsp;</span><span>ADVOCACIA&nbsp;&nbsp;&nbsp;</span>
+  <span>ADVOCACIA&nbsp;&nbsp;&nbsp;</span><span>ADVOCACIA&nbsp;&nbsp;&nbsp;</span><span>ADVOCACIA&nbsp;&nbsp;&nbsp;</span>
+</div>
+
+<!-- ======================================================
+     CABEÇALHO
+====================================================== -->
+<header class="cabecalho" id="cabecalho">
+  <div class="container cabecalho__linha">
+
+    <a href="#inicio" class="marca">
+      <span class="marca__crachá" aria-hidden="true">CM</span>
+      <span class="marca__texto">
+        <span class="marca__nome" data-config="nomeEscritorio">Cordeiro Martins</span>
+        <span class="marca__sub">Advogados Associados</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <a href="#sobre"><span class="nav__num">Nº 001</span> Quem somos</a>
+      <a href="#areas"><span class="nav__num">Nº 002</span> Áreas</a>
+      <a href="#equipe"><span class="nav__num">Nº 003</span> Equipe</a>
+      <a href="#metodo"><span class="nav__num">Nº 004</span> Andamento</a>
+      <a href="#contato"><span class="nav__num">Nº 006</span> Contato</a>
+    </nav>
+
+    <div class="cabecalho__acoes">
+      <a class="botao botao--whatsapp botao--sm" data-whatsapp-link href="#" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp btn__icon" aria-hidden="true"></i>
+        <span>Fale conosco</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ======================================================
+       HERO
+  ====================================================== -->
+  <section class="hero">
+    <div class="container hero__grid">
+
+      <div class="hero__texto reveal">
+        <p class="etiqueta etiqueta--vermelha">Protocolo aberto · atendimento imediato</p>
+        <h1 class="hero__titulo">
+          Sua causa,<br>conduzida<br>com <span class="hero__titulo--marcado">método.</span>
+        </h1>
+        <p class="hero__desc">
+          Sociedade de advogados associados. Cada processo é aberto, analisado e
+          acompanhado por um especialista da área — com prazos e status sempre
+          visíveis para você.
+        </p>
+
+        <div class="hero__acoes">
+          <a class="botao botao--whatsapp botao--ticket" data-whatsapp-link href="#" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp btn__icon" aria-hidden="true"></i>
+            Abrir conversa no WhatsApp
+          </a>
+          <a class="botao botao--contorno" href="#areas">Ver áreas de atuação →</a>
+        </div>
+
+        <dl class="hero__ficha">
+          <div>
+            <dt>Anos de atuação</dt>
+            <dd data-contador="14">00</dd>
+          </div>
+          <div>
+            <dt>Áreas do direito</dt>
+            <dd data-contador="6">0</dd>
+          </div>
+          <div>
+            <dt>Causas conduzidas</dt>
+            <dd data-contador="900">000</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero__visual reveal" aria-hidden="true">
+        <div class="ficha-ticket">
+          <div class="ficha-ticket__topo">
+            <span>FICHA DE ATENDIMENTO</span>
+            <span class="ficha-ticket__numero">Nº 2026.000482</span>
+          </div>
+          <div class="ficha-ticket__campo">
+            <span>ESCRITÓRIO</span>
+            <strong data-config="nomeCompleto">Cordeiro Martins Advogados Associados</strong>
+          </div>
+          <div class="ficha-ticket__linha2">
+            <div class="ficha-ticket__campo">
+              <span>ÁREA</span>
+              <strong>A definir na consulta</strong>
+            </div>
+            <div class="ficha-ticket__campo">
+              <span>STATUS</span>
+              <strong class="ficha-ticket__status">● EM ANÁLISE</strong>
+            </div>
+          </div>
+          <div class="ficha-ticket__perfuracao" aria-hidden="true"></div>
+          <div class="ficha-ticket__base">
+            <span class="ficha-ticket__codigo" aria-hidden="true"></span>
+            <span>VIA DO CLIENTE</span>
+          </div>
+        </div>
+
+        <div class="carimbo" aria-hidden="true">
+          <div class="carimbo__aro">
+            <span data-config="nomeEscritorio">CORDEIRO MARTINS</span>
+            <span class="carimbo__centro">OAB/SP</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================
+       Nº 001 — QUEM SOMOS
+  ====================================================== -->
+  <section class="secao" id="sobre">
+    <div class="container secao__grid secao__grid--sobre">
+
+      <div class="secao__cabecalho reveal">
+        <p class="etiqueta">Nº 001 / 2026</p>
+        <h2>Quem somos</h2>
+      </div>
+
+      <div class="sobre__conteudo reveal">
+        <p class="paragrafo-grande">
+          A <strong data-config="nomeCompleto">Cordeiro Martins Advogados Associados</strong>
+          reúne profissionais dedicados a áreas específicas do direito — em vez de
+          generalistas tentando dar conta de tudo.
+        </p>
+        <p>
+          Isso significa que demandas complexas, que muitas vezes atravessam mais
+          de um ramo jurídico, são conduzidas com profundidade técnica em cada
+          frente, sob um único ponto de contato com o cliente.
+        </p>
+
+        <dl class="ficha-dados">
+          <div><dt>Razão social</dt><dd data-config="nomeCompleto">Cordeiro Martins Advogados Associados</dd></div>
+          <div><dt>Fundação</dt><dd data-config="anoFundacao">2012</dd></div>
+          <div><dt>Sede</dt><dd data-config="endereco">Av. Paulista, 1000 — São Paulo/SP</dd></div>
+          <div><dt>Registro</dt><dd>OAB/SP 00.000</dd></div>
+        </dl>
+      </div>
+
+      <div class="sobre__foto reveal" style="--img: var(--img-sobre)">
+        <span class="sobre__foto__etiqueta">01 / ESCRITÓRIO</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================
+       Nº 002 — ÁREAS DE ATUAÇÃO (tabela tipo pauta)
+  ====================================================== -->
+  <section class="secao secao--alt" id="areas">
+    <div class="container">
+
+      <div class="secao__cabecalho secao__cabecalho--centro reveal">
+        <p class="etiqueta">Nº 002 / 2026</p>
+        <h2>Áreas de atuação</h2>
+        <p class="secao__intro">Seis frentes registradas sob o mesmo padrão de rigor técnico.</p>
+      </div>
+
+      <div class="pauta reveal">
+        <div class="pauta__cabecalho">
+          <span>Código</span>
+          <span>Área</span>
+          <span class="pauta__col-desc">Descrição</span>
+        </div>
+
+        <div class="pauta__linha">
+          <span class="pauta__codigo">CIV</span>
+          <span class="pauta__area">Direito Civil</span>
+          <span class="pauta__desc">Contratos, responsabilidade civil, indenizações e questões patrimoniais.</span>
+        </div>
+        <div class="pauta__linha">
+          <span class="pauta__codigo">TRB</span>
+          <span class="pauta__area">Direito Trabalhista</span>
+          <span class="pauta__desc">Rescisões, verbas, assédio, acordos e reclamações trabalhistas.</span>
+        </div>
+        <div class="pauta__linha">
+          <span class="pauta__codigo">EMP</span>
+          <span class="pauta__area">Direito Empresarial</span>
+          <span class="pauta__desc">Constituição societária, contratos comerciais, prevenção de litígios.</span>
+        </div>
+        <div class="pauta__linha">
+          <span class="pauta__codigo">FAM</span>
+          <span class="pauta__area">Direito de Família</span>
+          <span class="pauta__desc">Divórcio, partilha, guarda, pensão e planejamento sucessório.</span>
+        </div>
+        <div class="pauta__linha">
+          <span class="pauta__codigo">TRI</span>
+          <span class="pauta__area">Direito Tributário</span>
+          <span class="pauta__desc">Planejamento fiscal, defesas administrativas, recuperação de créditos.</span>
+        </div>
+        <div class="pauta__linha">
+          <span class="pauta__codigo">CON</span>
+          <span class="pauta__area">Direito do Consumidor</span>
+          <span class="pauta__desc">Cobranças indevidas, negativações, vícios de produto e serviço.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       Nº 003 — CORPO JURÍDICO (crachás)
+  ====================================================== -->
+  <section class="secao" id="equipe">
+    <div class="container">
+
+      <div class="secao__cabecalho secao__cabecalho--centro reveal">
+        <p class="etiqueta">Nº 003 / 2026</p>
+        <h2>Corpo jurídico</h2>
+        <p class="secao__intro">Advogados associados, cada um à frente de sua área.</p>
+      </div>
+
+      <div class="grade-crachas">
+
+        <article class="cracha reveal">
+          <div class="cracha__tira" aria-hidden="true"></div>
+          <div class="cracha__foto" data-iniciais="AC" style="--img: var(--img-membro-1)"></div>
+          <div class="cracha__info">
+            <h3>Ana Cordeiro</h3>
+            <p>Sócia · Família e Sucessões</p>
+            <span class="cracha__oab">OAB/SP 000.000</span>
+          </div>
+          <div class="cracha__barras" aria-hidden="true"></div>
+        </article>
+
+        <article class="cracha reveal">
+          <div class="cracha__tira" aria-hidden="true"></div>
+          <div class="cracha__foto" data-iniciais="RM" style="--img: var(--img-membro-2)"></div>
+          <div class="cracha__info">
+            <h3>Rafael Martins</h3>
+            <p>Sócio · Empresarial e Tributário</p>
+            <span class="cracha__oab">OAB/SP 000.000</span>
+          </div>
+          <div class="cracha__barras" aria-hidden="true"></div>
+        </article>
+
+        <article class="cracha reveal">
+          <div class="cracha__tira" aria-hidden="true"></div>
+          <div class="cracha__foto" data-iniciais="BS" style="--img: var(--img-membro-3)"></div>
+          <div class="cracha__info">
+            <h3>Beatriz Salles</h3>
+            <p>Associada · Trabalhista</p>
+            <span class="cracha__oab">OAB/SP 000.000</span>
+          </div>
+          <div class="cracha__barras" aria-hidden="true"></div>
+        </article>
+
+        <article class="cracha reveal">
+          <div class="cracha__tira" aria-hidden="true"></div>
+          <div class="cracha__foto" data-iniciais="TN" style="--img: var(--img-membro-4)"></div>
+          <div class="cracha__info">
+            <h3>Thiago Nunes</h3>
+            <p>Associado · Civil e Consumidor</p>
+            <span class="cracha__oab">OAB/SP 000.000</span>
+          </div>
+          <div class="cracha__barras" aria-hidden="true"></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       Nº 004 — ANDAMENTO (linha de status tipo rastreamento)
+  ====================================================== -->
+  <section class="secao secao--escura" id="metodo">
+    <div class="container">
+
+      <div class="secao__cabecalho secao__cabecalho--centro reveal">
+        <p class="etiqueta etiqueta--clara">Nº 004 / 2026</p>
+        <h2 class="titulo-claro">Como o seu caso anda com a gente</h2>
+      </div>
+
+      <ol class="rastreio reveal">
+        <li class="rastreio__ativo">
+          <span class="rastreio__carimbo">01</span>
+          <h3>Protocolado</h3>
+          <p>Recebemos seu contato e abrimos a ficha de atendimento.</p>
+        </li>
+        <li class="rastreio__ativo">
+          <span class="rastreio__carimbo">02</span>
+          <h3>Em análise</h3>
+          <p>O especialista da área avalia riscos, prazos e estratégia.</p>
+        </li>
+        <li>
+          <span class="rastreio__carimbo">03</span>
+          <h3>Em andamento</h3>
+          <p>Ações protocoladas e acompanhadas com atualizações periódicas.</p>
+        </li>
+        <li>
+          <span class="rastreio__carimbo">04</span>
+          <h3>Concluído</h3>
+          <p>Resultado entregue e explicado em linguagem clara, sem juridiquês.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       Nº 005 — DEPOIMENTOS (fichário)
+  ====================================================== -->
+  <section class="secao" id="depoimentos">
+    <div class="container">
+      <div class="secao__cabecalho secao__cabecalho--centro reveal">
+        <p class="etiqueta">Nº 005 / 2026</p>
+        <h2>O que dizem os clientes</h2>
+      </div>
+
+      <div class="fichario reveal">
+        <article class="ficha-depoimento ficha-depoimento--tras" aria-hidden="true"></article>
+        <article class="ficha-depoimento ficha-depoimento--meio" aria-hidden="true"></article>
+        <article class="ficha-depoimento ficha-depoimento--frente" id="fichaAtual">
+          <span class="ficha-depoimento__clipe" aria-hidden="true"></span>
+          <p id="depoimentoTexto">“Fui atendida pela área de família com uma clareza que eu não esperava. Sabia exatamente em que fase o processo estava.”</p>
+          <footer id="depoimentoAutor">Camila R. — Cliente desde 2023</footer>
+        </article>
+      </div>
+
+      <div class="fichario__controles">
+        <button type="button" id="depoimentoAnterior" aria-label="Depoimento anterior">←</button>
+        <button type="button" id="depoimentoProximo" aria-label="Próximo depoimento">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       Nº 006 — CONTATO
+  ====================================================== -->
+  <section class="secao secao--alt" id="contato">
+    <div class="container secao__grid secao__grid--contato">
+
+      <div class="canhoto reveal">
+        <p class="etiqueta">Nº 006 / 2026</p>
+        <h2>Abra o seu atendimento</h2>
+        <p class="secao__intro" style="margin-bottom:1.6rem">
+          Preencha ao lado. Assim que enviar, seguimos direto para o WhatsApp
+          com sua mensagem já preenchida.
+        </p>
+
+        <ul class="lista-contato">
+          <li><strong>Telefone</strong><span data-config="telefone">(11) 4002-8922</span></li>
+          <li><strong>E-mail</strong><a data-config-href="mailto" data-config="email" href="#">contato@cordeiromartins.adv.br</a></li>
+          <li><strong>Endereço</strong><span data-config="endereco">Av. Paulista, 1000 — São Paulo/SP</span></li>
+          <li><strong>Atendimento</strong><span>Segunda a sexta, 9h às 18h</span></li>
+        </ul>
+      </div>
+
+      <form class="formulario reveal" id="formularioContato">
+        <div class="formulario__topo">
+          <span>REQUERIMENTO DE ATENDIMENTO</span>
+          <span class="formulario__numero">Nº 2026.000483</span>
+        </div>
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" required autocomplete="name">
+        </div>
+        <div class="campo">
+          <label for="area">Área de interesse</label>
+          <select id="area" name="area">
+            <option>Direito Civil</option>
+            <option>Direito Trabalhista</option>
+            <option>Direito Empresarial</option>
+            <option>Direito de Família</option>
+            <option>Direito Tributário</option>
+            <option>Direito do Consumidor</option>
+            <option>Não sei / outra</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="mensagem">Como podemos ajudar?</label>
+          <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="botao botao--whatsapp botao--bloco">
+          <i class="fab fa-whatsapp btn__icon" aria-hidden="true"></i>
+          Enviar e continuar no WhatsApp
+        </button>
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================================================
+     RODAPÉ
+====================================================== -->
+<footer class="rodape">
+  <div class="container rodape__grade">
+
+    <div class="rodape__marca">
+      <span class="marca__crachá" aria-hidden="true">CM</span>
+      <p><strong data-config="nomeCompleto">Cordeiro Martins Advogados Associados</strong></p>
+      <p class="rodape__oab">Sociedade de Advogados — OAB/SP 00.000</p>
+    </div>
+
+    <div>
+      <h4>Navegação</h4>
+      <a href="#sobre">Quem somos</a>
+      <a href="#areas">Áreas de atuação</a>
+      <a href="#equipe">Corpo jurídico</a>
+      <a href="#contato">Contato</a>
+    </div>
+
+    <div>
+      <h4>Áreas</h4>
+      <a href="#areas">Civil</a>
+      <a href="#areas">Trabalhista</a>
+      <a href="#areas">Empresarial</a>
+      <a href="#areas">Família</a>
+    </div>
+
+    <div>
+      <h4>Fale conosco</h4>
+      <a data-whatsapp-link href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a data-config-href="mailto" data-config="email" href="#">E-mail</a>
+      <span data-config="telefone">(11) 4002-8922</span>
+    </div>
+
+  </div>
+
+  <div class="rodape__base container">
+    <p>© <span id="anoAtual">2026</span> <span data-config="nomeCompleto">Cordeiro Martins Advogados Associados</span>. Todos os direitos reservados.</p>
+    <p class="rodape__aviso">Este site não constitui aconselhamento jurídico. Cada caso é avaliado individualmente.</p>
+  </div>
+</footer>
+
+<a class="whatsapp-flutuante" data-whatsapp-link href="#" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <i class="fab fa-whatsapp btn__icon" aria-hidden="true"></i>
+</a>
+
+<button class="topo-flutuante" id="botaoTopo" aria-label="Voltar ao topo">↑</button>
+
+<script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+Coloque aqui as fotos reais do escritório/advogado.
+
+Nomes sugeridos (para bater com os comentários "data-img" no index.html):
+- hero-advogado.jpg        (retrato principal, vertical, ideal 700x900px)
+- servico-empresarial.jpg  (420x260px ou proporção 16:10)
+- servico-civel.jpg
+- servico-criminal.jpg
+- servico-familia.jpg
+- servico-trabalhista.jpg
+- cliente-1.jpg  (foto de depoimento, quadrada, 96x96px)
+- cliente-2.jpg
+- cliente-3.jpg
+
+Depois de colocar os arquivos aqui, é só editar o "src" da tag <img>
+correspondente no index.html trocando o link do placehold.co pelo
+caminho local, ex: src="images/hero-advogado.jpg"

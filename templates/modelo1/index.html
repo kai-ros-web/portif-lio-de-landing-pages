@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Bordin & Associados — Advocacia direta e estratégica</title>
+  <meta name="description"
+    content="Escritório de advocacia com atuação em direito civil, trabalhista, empresarial e criminal. Marque uma consulta inicial gratuita.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- 
+  FONTES — via Google Fonts.
+  Para trocar, mude os nomes aqui E em css/style.css (bloco :root, seção 2).
+-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+  <!-- =====================================================================
+     CABEÇALHO
+     ===================================================================== -->
+  <header class="cabecalho" id="cabecalho">
+    <div class="container">
+      <a href="#topo" class="marca"><span>§</span>Bordin</a>
+
+      <nav class="nav-principal" id="navPrincipal">
+        <a href="#areas">Atuação</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#processo">Processo</a>
+        <a href="#depoimentos">Clientes</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="nav-acoes">
+        <a href="https://wa.me/5515998104764?text=Gostaria de conversar sobre o meu caso!" class="botao botao--solido">Falar agora</a>
+        <button class="botao-menu" id="botaoMenu" aria-label="Abrir menu" aria-expanded="false">
+          <svg class="botao-menu__icone botao-menu__icone--abrir" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            aria-hidden="true">
+            <line x1="2" y1="5" x2="22" y2="5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="2" y1="19" x2="22" y2="19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <svg class="botao-menu__icone botao-menu__icone--fechar" width="24" height="24" viewBox="0 0 24 24"
+            fill="none" aria-hidden="true">
+            <line x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="21" y1="3" x2="3" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+     HERO
+     ===================================================================== -->
+  <section class="hero" id="topo">
+    <div class="container">
+      <div class="hero__topo reveal">
+        <span class="hero__indice">§ 01</span>
+        <h1 class="hero__titulo">Advocacia direta,<br>sem <span class="acento">rodeios.</span></h1>
+      </div>
+
+      <div class="hero__grade">
+        <div class="reveal">
+          <p class="hero__texto">
+            Atuação objetiva em direito civil, trabalhista, empresarial e
+            criminal. Sem juridiquês desnecessário — só clareza sobre o que
+            está em jogo e o que fazer a respeito.
+          </p>
+          <div class="hero__acoes">
+            <a href="https://wa.me/5515998104764?text=Gostaria de conversar sobre o meu caso!" class="botao botao--solido">Fale conosco</a>
+            <a href="#areas" class="botao botao--linha">Áreas de atuação</a>
+          </div>
+        </div>
+
+        <div class="hero__figura reveal" role="img" aria-label="Foto do advogado responsável pelo escritório">
+          <!-- Imagem controlada por --img-hero em css/style.css -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+     TICKER — faixa rolante de áreas de atuação
+     ===================================================================== -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__trilho">
+      <span class="ticker__item">Direito Civil</span>
+      <span class="ticker__item">Direito Trabalhista</span>
+      <span class="ticker__item">Direito Empresarial</span>
+      <span class="ticker__item">Direito Criminal</span>
+      <span class="ticker__item">Direito do Consumidor</span>
+      <span class="ticker__item">Direito Civil</span>
+      <span class="ticker__item">Direito Trabalhista</span>
+      <span class="ticker__item">Direito Empresarial</span>
+      <span class="ticker__item">Direito Criminal</span>
+      <span class="ticker__item">Direito do Consumidor</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+     ESTATÍSTICAS
+     ===================================================================== -->
+  <section class="secao" style="padding-top: 3.5rem; padding-bottom: 3.5rem;">
+    <div class="container">
+      <div class="estatisticas__linha reveal">
+        <div class="estatistica">
+          <strong>+13</strong>
+          <span>Anos de atuação</span>
+        </div>
+        <div class="estatistica">
+          <strong>+480</strong>
+          <span>Casos conduzidos</span>
+        </div>
+        <div class="estatistica">
+          <strong>91%</strong>
+          <span>Taxa de êxito</span>
+        </div>
+        <div class="estatistica">
+          <strong>24h</strong>
+          <span>Retorno ao primeiro contato</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+     ÁREAS DE ATUAÇÃO — lista-acordeão
+     ===================================================================== -->
+  <section class="secao" id="areas">
+    <div class="container">
+      <div class="cabecalho-secao reveal">
+        <div>
+          <span class="rotulo-secao">§ 02 — Áreas de atuação</span>
+          <h2 class="titulo-secao">Onde podemos ajudar</h2>
+        </div>
+        <p class="subtitulo-secao" style="margin-top:0;">Clique em cada área para ver do que se trata.</p>
+      </div>
+
+      <div class="reveal" id="listaAreas">
+        <div class="area-linha aberta">
+          <button class="area-linha__cabecalho" aria-expanded="true">
+            <span class="area-linha__numero">§ 01</span>
+            <span class="area-linha__titulo">Direito Civil</span>
+            <span class="area-linha__sinal"></span>
+          </button>
+          <div class="area-linha__conteudo">
+            <p>Contratos, indenizações, responsabilidade civil e disputas patrimoniais — do primeiro parecer à execução
+              da sentença.</p>
+          </div>
+        </div>
+
+        <div class="area-linha">
+          <button class="area-linha__cabecalho" aria-expanded="false">
+            <span class="area-linha__numero">§ 02</span>
+            <span class="area-linha__titulo">Direito Trabalhista</span>
+            <span class="area-linha__sinal"></span>
+          </button>
+          <div class="area-linha__conteudo">
+            <p>Defesa de empregados e empregadores em rescisões, verbas rescisórias, assédio moral e negociações
+              coletivas.</p>
+          </div>
+        </div>
+
+        <div class="area-linha">
+          <button class="area-linha__cabecalho" aria-expanded="false">
+            <span class="area-linha__numero">§ 03</span>
+            <span class="area-linha__titulo">Direito Empresarial</span>
+            <span class="area-linha__sinal"></span>
+          </button>
+          <div class="area-linha__conteudo">
+            <p>Constituição societária, contratos comerciais, compliance e resolução de conflitos entre sócios.</p>
+          </div>
+        </div>
+
+        <div class="area-linha">
+          <button class="area-linha__cabecalho" aria-expanded="false">
+            <span class="area-linha__numero">§ 04</span>
+            <span class="area-linha__titulo">Direito Criminal</span>
+            <span class="area-linha__sinal"></span>
+          </button>
+          <div class="area-linha__conteudo">
+            <p>Defesa técnica em inquéritos e processos criminais, com acompanhamento em todas as fases da investigação
+              e do julgamento.</p>
+          </div>
+        </div>
+
+        <div class="area-linha">
+          <button class="area-linha__cabecalho" aria-expanded="false">
+            <span class="area-linha__numero">§ 05</span>
+            <span class="area-linha__titulo">Direito do Consumidor</span>
+            <span class="area-linha__sinal"></span>
+          </button>
+          <div class="area-linha__conteudo">
+            <p>Cobranças indevidas, produtos com defeito e práticas abusivas de empresas e instituições financeiras.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+     PROCESSO — linha do tempo
+     ===================================================================== -->
+  <section class="secao secao--inversa" id="processo">
+    <div class="container">
+      <div class="cabecalho-secao reveal" style="border-bottom-color: rgba(250,246,241,0.15);">
+        <div>
+          <span class="rotulo-secao">§ 03 — Como funciona</span>
+          <h2 class="titulo-secao">Do contato à resolução</h2>
+        </div>
+      </div>
+
+      <div class="tempo-linha reveal">
+        <div class="tempo-etapa">
+          <span class="tempo-etapa__marcador">01 / 04</span>
+          <h3>Consulta inicial</h3>
+          <p>Conversa sem custo para entender o caso e as possibilidades reais.</p>
+        </div>
+        <div class="tempo-etapa">
+          <span class="tempo-etapa__marcador">02 / 04</span>
+          <h3>Análise técnica</h3>
+          <p>Levantamento de documentos e provas para montar a estratégia.</p>
+        </div>
+        <div class="tempo-etapa">
+          <span class="tempo-etapa__marcador">03 / 04</span>
+          <h3>Atuação</h3>
+          <p>Condução do processo, negociações ou audiências com você informado.</p>
+        </div>
+        <div class="tempo-etapa">
+          <span class="tempo-etapa__marcador">04 / 04</span>
+          <h3>Resultado</h3>
+          <p>Resolução do caso e acompanhamento até o cumprimento final.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+     SOBRE
+     ===================================================================== -->
+  <section class="secao sobre" id="sobre">
+    <div class="container">
+      <div class="sobre__figura reveal" role="img" aria-label="Foto do escritório"></div>
+
+      <div class="reveal">
+        <span class="rotulo-secao">§ 04 — Sobre</span>
+        <h2 class="titulo-secao">13 anos resolvendo problemas reais</h2>
+        <p class="subtitulo-secao">
+          <!-- TROQUE AQUI o texto de apresentação -->
+          Formado pela UFPR, com especialização em Direito Civil e Processual,
+          o escritório atua com uma premissa simples: explicar o caso em
+          linguagem clara e agir com objetividade, sem prolongar processos
+          desnecessariamente.
+        </p>
+
+        <ul class="sobre__lista">
+          <li><span class="marcador">§</span> Inscrito na OAB/PR sob o nº 000.000</li>
+          <li><span class="marcador">§</span> Pós-graduação em Direito Civil e Processual Civil</li>
+          <li><span class="marcador">§</span> Mais de 480 casos conduzidos desde 2013</li>
+          <li><span class="marcador">§</span> Atendimento presencial e 100% online</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+     DEPOIMENTOS — mural de citações
+     ===================================================================== -->
+  <section class="secao" id="depoimentos">
+    <div class="container">
+      <div class="cabecalho-secao reveal">
+        <div>
+          <span class="rotulo-secao">§ 05 — Depoimentos</span>
+          <h2 class="titulo-secao">O que dizem os clientes</h2>
+        </div>
+      </div>
+
+      <!-- DEPOIMENTOS DE EXEMPLO — troque pelos reais -->
+      <div class="mural reveal">
+        <div class="citacao">
+          <div>
+            <span class="citacao__marca">"</span>
+            <p class="citacao__texto">Explicação clara em cada etapa. Não usaram um termo técnico sem traduzir o que
+              significava pra mim.</p>
+          </div>
+          <span class="citacao__autor">Cliente — Direito Civil</span>
+        </div>
+        <div class="citacao">
+          <div>
+            <span class="citacao__marca">"</span>
+            <p class="citacao__texto">Resolveram em três meses um processo trabalhista que eu já achava perdido.</p>
+          </div>
+          <span class="citacao__autor">Cliente — Direito Trabalhista</span>
+        </div>
+        <div class="citacao">
+          <div>
+            <span class="citacao__marca">"</span>
+            <p class="citacao__texto">Atuação ágil e direta na disputa societária. Resultado acima do esperado.</p>
+          </div>
+          <span class="citacao__autor">Cliente — Direito Empresarial</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+     FAQ
+     ===================================================================== -->
+  <section class="secao" id="faq">
+    <div class="container">
+      <div class="cabecalho-secao reveal">
+        <div>
+          <span class="rotulo-secao">§ 06 — Perguntas frequentes</span>
+          <h2 class="titulo-secao">Antes de entrar em contato</h2>
+        </div>
+      </div>
+
+      <div class="faq reveal" id="listaFaq">
+        <div class="faq-item">
+          <button class="faq-item__pergunta" aria-expanded="false">
+            A consulta inicial tem custo?
+            <span class="faq-item__sinal">+</span>
+          </button>
+          <div class="faq-item__resposta">
+            <p>Não. A primeira conversa é gratuita e serve para entender o caso e avaliar se conseguimos ajudar.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__pergunta" aria-expanded="false">
+            O atendimento é só presencial?
+            <span class="faq-item__sinal">+</span>
+          </button>
+          <div class="faq-item__resposta">
+            <p>Não. Atendemos presencialmente em Curitiba e também de forma 100% online para todo o Brasil.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__pergunta" aria-expanded="false">
+            Quanto tempo demora um processo?
+            <span class="faq-item__sinal">+</span>
+          </button>
+          <div class="faq-item__resposta">
+            <p>Varia muito conforme a área e a complexidade. Na consulta inicial damos uma estimativa realista para o
+              seu caso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+     CONTATO
+     ===================================================================== -->
+  <section class="secao secao--inversa" id="contato">
+    <div class="container">
+      <div class="reveal">
+        <span class="rotulo-secao">§ 07 — Contato</span>
+        <h2 class="titulo-secao">Vamos conversar sobre o seu caso</h2>
+        <p class="subtitulo-secao">A consulta inicial é gratuita e sem compromisso.</p>
+
+        <div style="margin-top: 2.6rem;">
+          <div class="contato__item">
+            <span>Telefone</span>
+            <a href="https://wa.me/5515998104764?text=Gostaria de conversar sobre o meu caso!">(41) 99999-9999</a>
+          </div>
+          <div class="contato__item">
+            <span>E-mail</span>
+            <a href="mailto:contato@bordinadvocacia.com.br">contato@bordinadvocacia.com.br</a>
+          </div>
+          <div class="contato__item">
+            <span>Endereço</span>
+            <p>Rua XV de Novembro, 500 — Curitiba/PR</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="reveal" id="formularioContato" novalidate>
+        <div class="form-campo">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" required>
+          <p class="form-campo__mensagem-erro">Informe seu nome.</p>
+        </div>
+        <div class="form-campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+          <p class="form-campo__mensagem-erro">Informe um e-mail válido.</p>
+        </div>
+        <div class="form-campo">
+          <label for="telefone">Telefone</label>
+          <input type="tel" id="telefone" name="telefone" autocomplete="tel">
+        </div>
+        <div class="form-campo">
+          <label for="mensagem">Conte brevemente o seu caso</label>
+          <textarea id="mensagem" name="mensagem" required></textarea>
+          <p class="form-campo__mensagem-erro">Descreva brevemente o seu caso.</p>
+        </div>
+        <button type="submit" class="botao botao--solido">Enviar mensagem</button>
+        <p class="form-status" id="formularioStatus"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+     RODAPÉ
+     ===================================================================== -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="marca"><span>§</span>Bordin</div>
+      <nav class="rodape__links">
+        <a href="#areas">Atuação</a>
+        <a href="#sobre">Sobre</a>
+        <a href="https://wa.me/5515998104764?text=Gostaria de conversar sobre o meu caso!">Contato</a>
+      </nav>
+    </div>
+    <div class="container rodape__baixo">
+      <p>&copy; <span id="anoAtual"></span> Bordin & Associados. Todos os direitos reservados.</p>
+      <p>OAB/PR 000.000 — Este site não constitui aconselhamento jurídico formal.</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>

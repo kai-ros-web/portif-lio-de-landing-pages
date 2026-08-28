@@ -1,0 +1,14 @@
+<!-- PLACEHOLDER — troque pela foto real (escritório, mesa, ou retrato) -->
+<svg viewBox="0 0 900 1100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgSobre" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EDE8DA"/>
+      <stop offset="100%" stop-color="#D8D2C4"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#bgSobre)"/>
+  <rect x="60" y="60" width="780" height="980" fill="none" stroke="#A6812E" stroke-width="2"/>
+  <circle cx="450" cy="430" r="170" fill="#C9C2AE"/>
+  <path d="M220 1040 C220 760 320 600 450 600 C580 600 680 760 680 1040 Z" fill="#C9C2AE"/>
+  <text x="450" y="1000" font-family="Georgia, serif" font-size="24" fill="#5B6472" text-anchor="middle" letter-spacing="3">FOTO — SOBRE O ADVOGADO</text>
+</svg>

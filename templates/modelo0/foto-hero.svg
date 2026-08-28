@@ -1,0 +1,25 @@
+<!-- 
+  PLACEHOLDER — troque este arquivo pela foto real do advogado.
+  Basta substituir "foto-hero.svg" por "foto-hero.jpg" (ou .png) 
+  e ajustar a extensão no CSS, em --img-hero, dentro de css/style.css
+-->
+<svg viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgHero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B2A4A"/>
+      <stop offset="100%" stop-color="#0F1826"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bgHero)"/>
+  <!-- silhueta -->
+  <circle cx="400" cy="380" r="150" fill="#243654"/>
+  <path d="M180 1000 C180 760 260 620 400 620 C540 620 620 760 620 1000 Z" fill="#243654"/>
+  <!-- balança da justiça, estilizada -->
+  <g stroke="#A6812E" stroke-width="4" fill="none" opacity="0.8">
+    <line x1="400" y1="740" x2="400" y2="850"/>
+    <line x1="330" y1="760" x2="470" y2="760"/>
+    <circle cx="330" cy="790" r="24"/>
+    <circle cx="470" cy="790" r="24"/>
+  </g>
+  <text x="400" y="960" font-family="Georgia, serif" font-size="22" fill="#A6812E" text-anchor="middle" letter-spacing="3">FOTO DO ADVOGADO</text>
+</svg>

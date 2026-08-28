@@ -1,0 +1,787 @@
+/* =========================================================================
+   ARQUIVO DE ESTILO — Landing Page Advocacia (versão orgânica)
+   -------------------------------------------------------------------------
+   Cores, fontes, imagens e espaçamentos ficam todos no bloco :root abaixo.
+   Troque ali e o site inteiro reflete a mudança.
+   ========================================================================= */
+
+:root {
+
+  /* ---- 1. CORES ------------------------------------------------------------ */
+  --cor-fundo:        #1B3A2E;  /* verde-floresta — fundo principal do site */
+  --cor-fundo-alt:    #16301F;  /* variação mais escura, para cards sobre fundo escuro */
+  --cor-papel:        #F6F1E4;  /* creme quente — fundo das seções claras */
+  --cor-papel-alt:    #EDE6D2;  /* creme mais escuro, para cards sobre fundo claro */
+  --cor-texto:        #F3EFE1;  /* texto sobre fundo verde */
+  --cor-texto-suave:  #B7C4B9;  /* texto secundário sobre fundo verde */
+  --cor-texto-escuro: #1F2B22;  /* texto sobre fundo creme */
+  --cor-texto-escuro-suave: #5B6459;
+  --cor-acento:       #E8A33D;  /* mostarda — cor de destaque para CTAs */
+  --cor-acento-2:     #7FB69B;  /* verde-sálvia — destaque secundário, ícones */
+  --cor-whatsapp:     #25D366; /* verde do botão de WhatsApp (só ali) */
+  --cor-linha:        rgba(246, 241, 228, 0.14); /* linhas finas sobre fundo escuro */
+  --cor-linha-clara:  #E1D9C0; /* linhas finas sobre fundo creme */
+
+  /* ---- 2. TIPOGRAFIA --------------------------------------------------------
+     Trocar aqui + no <head> do index.html (link do Google Fonts).        */
+  --fonte-display: 'Lora', Georgia, serif;               /* títulos */
+  --fonte-corpo:   'DM Sans', system-ui, sans-serif;      /* textos */
+  --fonte-mono:    'Space Mono', 'Courier New', monospace; /* dados, rótulos */
+
+  /* ---- 3. ESPAÇAMENTO E FORMA -----------------------------------------------
+     --raio grande = identidade arredondada e acolhedora desta versão.   */
+  --espaco-section: clamp(4.5rem, 9vw, 8.5rem);
+  --largura-max: 1240px;
+  --raio: 28px;
+  --raio-pequeno: 14px;
+
+  /* ---- 4. IMAGENS -------------------------------------------------------------
+     Troque só o caminho pelas suas fotos (.jpg, .png, .webp aceitos).    */
+  --img-hero:  url('./foto-hero.svg');
+  --img-sobre: url('./foto-sobre.svg');
+
+  /* ---- 5. TRANSIÇÕES ------------------------------------------------------------ */
+  --transicao-rapida: 180ms ease;
+  --transicao-media: 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================================
+   RESET E BASE
+   ========================================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html, body {
+  overflow-x: hidden; /* evita rolagem lateral causada por elementos decorativos (blob, adesivo) */
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-corpo);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, h4 { font-family: var(--fonte-display); margin: 0; font-weight: 600; }
+p { margin: 0; }
+button { font-family: inherit; cursor: pointer; }
+input, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0 1.6rem;
+}
+
+.secao { padding: var(--espaco-section) 0; }
+
+.secao--papel {
+  background: var(--cor-papel);
+  color: var(--cor-texto-escuro);
+  border-radius: var(--raio) var(--raio) 0 0;
+}
+
+.eyebrow {
+  font-family: var(--fonte-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: var(--cor-acento);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+}
+.eyebrow svg { flex-shrink: 0; }
+
+.titulo-secao {
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  line-height: 1.18;
+  max-width: 22ch;
+}
+
+.subtitulo-secao {
+  font-size: 1.04rem;
+  color: var(--cor-texto-suave);
+  max-width: 50ch;
+  margin-top: 1.1rem;
+}
+.secao--papel .subtitulo-secao { color: var(--cor-texto-escuro-suave); }
+
+.cabecalho-secao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto 3.4rem;
+  max-width: 640px;
+}
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--fonte-corpo);
+  font-weight: 600;
+  font-size: 0.96rem;
+  padding: 0.9rem 1.7rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: transform var(--transicao-rapida), background var(--transicao-rapida), box-shadow var(--transicao-rapida);
+}
+.botao:hover { transform: translateY(-2px); }
+
+.botao--acento {
+  background: var(--cor-acento);
+  color: #2B1E05;
+  box-shadow: 0 8px 24px rgba(232, 163, 61, 0.28);
+}
+.botao--acento:hover { box-shadow: 0 12px 28px rgba(232, 163, 61, 0.38); }
+
+.botao--contorno {
+  border-color: var(--cor-linha);
+  color: var(--cor-texto);
+}
+.botao--contorno:hover { border-color: var(--cor-acento); color: var(--cor-acento); }
+
+.botao--contorno-escuro {
+  border-color: var(--cor-linha-clara);
+  color: var(--cor-texto-escuro);
+}
+.botao--contorno-escuro:hover { border-color: var(--cor-acento); color: #B87A1D; }
+
+/* =========================================================================
+   CABEÇALHO
+   ========================================================================= */
+.cabecalho {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.4rem 0;
+  transition: background var(--transicao-media), padding var(--transicao-media);
+}
+.cabecalho.rolado {
+  background: rgba(27, 58, 46, 0.92);
+  backdrop-filter: blur(10px);
+  padding: 0.9rem 0;
+}
+
+.cabecalho .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--fonte-display);
+  font-size: 1.25rem;
+  color: var(--cor-texto);
+}
+
+.nav-principal {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  background: rgba(246, 241, 228, 0.08);
+  border: 1px solid var(--cor-linha);
+  padding: 0.6rem 1.8rem;
+  border-radius: 999px;
+}
+.nav-principal a {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+  transition: color var(--transicao-rapida);
+}
+.nav-principal a:hover { color: var(--cor-texto); }
+
+.nav-acoes { display: flex; align-items: center; gap: 1rem; }
+
+.botao-menu {
+  display: none;
+  background: none;
+  border: none;
+  width: 40px; height: 40px;
+  position: relative;
+}
+.botao-menu span, .botao-menu span::before, .botao-menu span::after {
+  content: "";
+  position: absolute;
+  left: 9px; right: 9px;
+  height: 1.5px;
+  background: var(--cor-texto);
+  border-radius: 2px;
+  transition: transform var(--transicao-rapida), opacity var(--transicao-rapida);
+}
+.botao-menu span { top: 19px; }
+.botao-menu span::before { top: -7px; }
+.botao-menu span::after { top: 7px; }
+.botao-menu.aberto span { background: transparent; }
+.botao-menu.aberto span::before { transform: translateY(7px) rotate(45deg); }
+.botao-menu.aberto span::after { transform: translateY(-7px) rotate(-45deg); }
+
+/* =========================================================================
+   HERO
+   ========================================================================= */
+.hero {
+  padding-top: 11rem;
+  padding-bottom: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  /* blob orgânico decorativo atrás do conteúdo */
+  content: "";
+  position: absolute;
+  top: -10%;
+  right: -12%;
+  width: 620px;
+  height: 620px;
+  background: radial-gradient(circle at 30% 30%, rgba(232,163,61,0.16), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+}
+
+.hero__titulo {
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+  line-height: 1.12;
+}
+.hero__titulo .destaque {
+  color: var(--cor-acento);
+  font-style: italic;
+}
+
+.hero__texto {
+  margin-top: 1.5rem;
+  font-size: 1.08rem;
+  color: var(--cor-texto-suave);
+  max-width: 46ch;
+}
+
+.hero__acoes {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.4rem;
+  flex-wrap: wrap;
+}
+
+.hero__figura {
+  position: relative;
+}
+
+.hero__moldura {
+  aspect-ratio: 4/4.5;
+  background-image: var(--img-hero);
+  background-size: cover;
+  background-position: center;
+  border-radius: 60% 40% 55% 45% / 55% 45% 55% 45%;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.28);
+}
+
+/* Selo adesivo rotacionado — pequeno detalhe de personalidade */
+.hero__adesivo {
+  position: absolute;
+  bottom: -18px;
+  left: -24px;
+  background: var(--cor-papel);
+  color: var(--cor-texto-escuro);
+  border-radius: 50%;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  line-height: 1.3;
+  transform: rotate(-12deg);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  padding: 0.8rem;
+}
+
+/* =========================================================================
+   ESTATÍSTICAS — pílulas
+   ========================================================================= */
+.pilulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+.pilula {
+  background: rgba(246, 241, 228, 0.07);
+  border: 1px solid var(--cor-linha);
+  border-radius: 999px;
+  padding: 0.9rem 1.6rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.pilula strong { font-family: var(--fonte-display); font-size: 1.3rem; color: var(--cor-acento); }
+.pilula span { font-size: 0.86rem; color: var(--cor-texto-suave); }
+
+/* =========================================================================
+   ÁREAS DE ATUAÇÃO — grade bento (tamanhos variados)
+   ========================================================================= */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 190px;
+  gap: 1.1rem;
+}
+.bento-item {
+  background: var(--cor-papel-alt);
+  border-radius: var(--raio);
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  transition: transform var(--transicao-rapida), background var(--transicao-rapida);
+}
+.bento-item:hover { transform: translateY(-4px); background: #fff; }
+.bento-item--grande { grid-column: span 2; grid-row: span 2; }
+.bento-item--acento { background: var(--cor-fundo); color: var(--cor-texto); }
+
+.bento-item__icone {
+  width: 38px; height: 38px;
+  color: var(--cor-acento);
+  margin-bottom: 1rem;
+}
+.bento-item h3 { font-size: 1.15rem; }
+.bento-item--grande h3 { font-size: 1.5rem; }
+.bento-item p {
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--cor-texto-escuro-suave);
+}
+.bento-item--acento p { color: var(--cor-texto-suave); }
+
+/* =========================================================================
+   PROCESSO
+   ========================================================================= */
+.processo__linha {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem;
+}
+.etapa {
+  background: rgba(246,241,228,0.06);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio);
+  padding: 1.8rem;
+}
+.etapa__numero {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--cor-acento);
+  color: #2B1E05;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+}
+.etapa h3 { margin-top: 1.2rem; font-size: 1.1rem; }
+.etapa p { margin-top: 0.6rem; font-size: 0.92rem; color: var(--cor-texto-suave); }
+
+/* =========================================================================
+   SOBRE
+   ========================================================================= */
+.sobre .container {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 4.5rem;
+  align-items: center;
+}
+.sobre__moldura {
+  aspect-ratio: 4/4.6;
+  background-image: var(--img-sobre);
+  background-size: cover;
+  background-position: center;
+  border-radius: 45% 55% 50% 50% / 50% 50% 50% 50%;
+}
+.sobre__lista {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.sobre__lista li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  font-size: 0.96rem;
+  color: var(--cor-texto-escuro-suave);
+}
+.sobre__lista svg { flex-shrink: 0; margin-top: 3px; color: var(--cor-acento); }
+
+/* =========================================================================
+   DEPOIMENTOS — post-its empilhados
+   ========================================================================= */
+.notas {
+  display: flex;
+  justify-content: center;
+  gap: 2.4rem;
+  flex-wrap: wrap;
+  padding: 1rem 0 2rem;
+}
+.nota {
+  background: var(--cor-papel);
+  color: var(--cor-texto-escuro);
+  width: 280px;
+  padding: 1.8rem;
+  border-radius: var(--raio-pequeno);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+  transition: transform var(--transicao-media);
+}
+.nota:nth-child(1) { transform: rotate(-4deg); }
+.nota:nth-child(2) { transform: rotate(2deg); translateY(10px); margin-top: 18px; }
+.nota:nth-child(3) { transform: rotate(-2deg); }
+.nota:hover { transform: rotate(0deg) translateY(-6px); }
+
+.nota__texto { font-size: 0.98rem; }
+.nota__autor {
+  margin-top: 1.2rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  color: var(--cor-texto-escuro-suave);
+}
+
+/* =========================================================================
+   CONTATO
+   ========================================================================= */
+.contato .container {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 4rem;
+}
+.contato__card {
+  background: rgba(246,241,228,0.06);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio);
+  padding: 2.2rem;
+}
+.contato__item { padding: 1rem 0; border-top: 1px solid var(--cor-linha); }
+.contato__item:first-child { border-top: none; padding-top: 0; }
+.contato__item span {
+  display: block;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--cor-acento);
+  margin-bottom: 0.35rem;
+}
+.contato__item a, .contato__item p { font-size: 1.02rem; }
+
+.form-card {
+  background: var(--cor-papel);
+  color: var(--cor-texto-escuro);
+  border-radius: var(--raio);
+  padding: 2.4rem;
+}
+.form-campo { margin-bottom: 1.3rem; }
+.form-campo label {
+  display: block;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #B87A1D;
+  margin-bottom: 0.5rem;
+}
+.form-campo input, .form-campo textarea {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--cor-linha-clara);
+  border-radius: var(--raio-pequeno);
+  padding: 0.75rem 1rem;
+  font-size: 16px; /* nunca menor que 16px — evita zoom automático ao focar em iOS Safari */
+  color: var(--cor-texto-escuro);
+  transition: border-color var(--transicao-rapida);
+}
+.form-campo input:focus, .form-campo textarea:focus { border-color: var(--cor-acento); outline: none; }
+.form-campo textarea { resize: vertical; min-height: 100px; }
+.form-campo.campo-erro input, .form-campo.campo-erro textarea { border-color: #C0554A; }
+.form-campo__mensagem-erro { display: none; font-size: 0.8rem; color: #C0554A; margin-top: 0.4rem; }
+.form-campo.campo-erro .form-campo__mensagem-erro { display: block; }
+.form-status { margin-top: 1.1rem; font-size: 0.92rem; display: none; }
+.form-status.visivel { display: block; }
+.form-status.sucesso { color: #3F7D57; }
+.form-status.erro { color: #C0554A; }
+
+/* =========================================================================
+   RODAPÉ
+   ========================================================================= */
+.rodape {
+  background: var(--cor-papel);
+  color: var(--cor-texto-escuro);
+  padding: 3rem 0 1.8rem;
+  font-size: 0.88rem;
+}
+.rodape .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--cor-linha-clara);
+  margin-bottom: 1.6rem;
+}
+.rodape__links { display: flex; gap: 1.8rem; }
+.rodape__links a:hover { color: #B87A1D; }
+.rodape__baixo {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: var(--cor-texto-escuro-suave);
+  font-size: 0.82rem;
+}
+
+/* =========================================================================
+   BOTÃO FLUTUANTE DE WHATSAPP — elemento criativo
+   ========================================================================= */
+.whats {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+}
+
+.whats__bolha {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--cor-whatsapp);
+  color: #0B3D22;
+  border-radius: 999px;
+  height: 60px;
+  padding: 0 0;
+  width: 60px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.32);
+  transition: width var(--transicao-media), box-shadow var(--transicao-rapida);
+  cursor: pointer;
+}
+.whats__bolha:hover,
+.whats__bolha:focus-visible {
+  width: 232px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.38);
+}
+
+.whats__icone-caixa {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.whats__icone-caixa i {
+  font-size: 34px;          /* tamanho desejado */
+  color: #222423;           /* verde do WhatsApp */
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.whats__anel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--cor-whatsapp);
+  animation: pulsar-anel 2.6s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) { .whats__anel { animation: none; } }
+@keyframes pulsar-anel {
+  0% { transform: scale(1); opacity: 0.65; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.whats__texto {
+  font-family: var(--fonte-corpo);
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  padding-right: 1.3rem;
+  opacity: 0;
+  transition: opacity var(--transicao-rapida);
+}
+.whats__bolha:hover .whats__texto,
+.whats__bolha:focus-visible .whats__texto { opacity: 1; transition-delay: 120ms; }
+
+/* Balão de saudação automático */
+.whats__balao {
+  position: absolute;
+  bottom: 74px;
+  right: 0;
+  background: var(--cor-papel);
+  color: var(--cor-texto-escuro);
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--raio-pequeno) var(--raio-pequeno) 2px var(--raio-pequeno);
+  font-size: 0.88rem;
+  width: 220px;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.3);
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  pointer-events: none;
+  transition: opacity var(--transicao-media), transform var(--transicao-media);
+}
+.whats__balao.visivel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.whats__balao-fechar {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  color: var(--cor-texto-escuro-suave);
+  line-height: 1;
+  padding: 4px;
+}
+
+@media (max-width: 600px) {
+  .whats { bottom: 18px; right: 18px; }
+  .whats__balao { width: 190px; right: -6px; }
+
+  /* Em telas de toque não existe :hover — então o botão já nasce
+     "aberto", mostrando o texto direto, sem depender de passar o mouse. */
+  .whats__bolha {
+    width: auto;
+    padding-right: 0.2rem;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.32);
+  }
+  .whats__texto {
+    opacity: 1;
+    padding-right: 1.1rem;
+    font-size: 0.84rem;
+  }
+  .whats__icone-caixa { width: 52px; height: 52px; }
+  .whats__bolha { height: 52px; }
+}
+
+/* =========================================================================
+   REVELAÇÃO AO ROLAR
+   ========================================================================= */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 700ms ease, transform 700ms ease; }
+.reveal.mostrar { opacity: 1; transform: translateY(0); }
+
+/* =========================================================================
+   RESPONSIVO
+   ========================================================================= */
+@media (max-width: 980px) {
+  .hero .container { grid-template-columns: 1fr; gap: 3rem; }
+  .hero__figura { max-width: 380px; margin: 0 auto; }
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .bento-item--grande { grid-column: span 2; grid-row: span 1; }
+  .processo__linha { grid-template-columns: repeat(2, 1fr); }
+  .sobre .container { grid-template-columns: 1fr; }
+  .sobre__moldura { max-width: 380px; margin: 0 auto; }
+  .contato .container { grid-template-columns: 1fr; gap: 3rem; }
+}
+
+@media (max-width: 760px) {
+  .nav-principal { display: none; }
+  .botao-menu { display: block; }
+
+  .nav-principal.aberto {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; right: 0;
+    height: 100vh;
+    width: 78%;
+    max-width: 320px;
+    background: var(--cor-fundo-alt);
+    padding: 6.5rem 2rem 2rem;
+    gap: 1.6rem;
+    border-radius: 0;
+    box-shadow: -10px 0 40px rgba(0,0,0,0.3);
+    z-index: 99;
+  }
+
+  /* esconde o botão "Falar agora" do cabeçalho no mobile — o botão
+     flutuante de WhatsApp já cobre essa ação sem disputar espaço com o menu */
+  .nav-acoes .botao--contorno { display: none; }
+
+  .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .bento-item, .bento-item--grande { grid-column: span 1; grid-row: span 1; }
+  .bento-item { padding: 1.6rem; }
+
+  .processo__linha { grid-template-columns: 1fr; }
+  .notas { gap: 1.4rem; }
+  .nota { width: 100%; max-width: 360px; }
+  /* rotação das "notas" fica mais discreta no mobile pra não cortar texto na borda */
+  .nota:nth-child(1) { transform: rotate(-2deg); }
+  .nota:nth-child(2) { transform: rotate(1deg); margin-top: 8px; }
+  .nota:nth-child(3) { transform: rotate(-1deg); }
+
+  .hero { padding-top: 8.5rem; }
+  .hero__adesivo {
+    width: 92px;
+    height: 92px;
+    font-size: 0.64rem;
+    left: 0;
+    bottom: -14px;
+    transform: rotate(-10deg);
+  }
+
+  .pilulas { gap: 0.7rem; }
+  .pilula { padding: 0.7rem 1.2rem; }
+  .pilula strong { font-size: 1.1rem; }
+
+  .form-card { padding: 1.8rem 1.4rem; }
+  .contato__card { padding: 1.6rem; }
+
+  .etapa { padding: 1.4rem; }
+
+  /* área de toque confortável para os links do menu mobile */
+  .nav-principal.aberto a { font-size: 1.05rem; padding: 0.4rem 0; }
+}
+
+@media (max-width: 420px) {
+  .hero__adesivo { width: 80px; height: 80px; font-size: 0.58rem; padding: 0.6rem; }
+  .whats__balao { width: 168px; font-size: 0.82rem; padding: 0.75rem 0.9rem; }
+  .titulo-secao { max-width: 100%; }
+  .hero__titulo { font-size: 2.05rem; }
+  .container { padding: 0 1.2rem; }
+}

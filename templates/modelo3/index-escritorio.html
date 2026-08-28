@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BFL Advogados — Sociedade de Advocacia</title>
+<meta name="description" content="Sociedade de advogados com sócios especializados em direito empresarial, tributário, trabalhista e civil. Fale diretamente com o especialista do seu caso.">
+
+<!-- ======================================================
+     FONTES — troque aqui se quiser usar outras famílias.
+     Lembre-se de trocar também as variáveis --font-* no style-escritorio.css
+====================================================== -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./style-escritorio.css">
+</head>
+<body>
+
+<!-- Botão flutuante do WhatsApp — sempre visível -->
+<a href="#" id="whatsapp-float" class="whatsapp-float" data-wa-message="Olá! Encontrei o site da BFL Advogados e gostaria de falar sobre o meu caso." aria-label="Falar no WhatsApp">
+  <i class="fab fa-whatsapp btn__icon" aria-hidden="true"></i>
+  <span class="whatsapp-float__label">WhatsApp</span>
+</a>
+
+<!-- ======================================================
+     CABEÇALHO
+====================================================== -->
+<header class="site-header" id="topo">
+  <div class="wrap header__inner">
+    <a href="#topo" class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <!-- IMAGEM: troque este bloco por <img src="assets/logo.svg" class="brand__mark" alt=""> se tiver um logo pronto -->
+        BFL
+      </span>
+      <span class="brand__text">Bastos Freitas Lima<em>Advogados</em></span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+      <a href="#areas">Áreas</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <a href="#" class="btn btn--brass btn--sm js-whatsapp" data-wa-message="Olá! Vim pelo site e gostaria de falar com o escritório.">Fale com o escritório</a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ======================================================
+       HERO
+  ====================================================== -->
+  <section class="hero">
+    <div class="hero__grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy reveal">
+        <p class="eyebrow">BFL Advogados <span class="eyebrow__dot">·</span> Sociedade de Advocacia</p>
+        <h1 class="hero__title">Cada área do direito. Um sócio dedicado a ela.</h1>
+        <p class="hero__lead">Não somos um advogado só cuidando de tudo. Somos uma sociedade com sócios especializados em direito empresarial, tributário, trabalhista e civil — e você fala direto com quem entende do seu caso.</p>
+
+        <div class="hero__actions">
+          <a href="#" class="btn btn--brass js-whatsapp" data-wa-message="Olá! Gostaria de falar sobre o meu caso com o escritório.">
+            <i class="fab fa-whatsapp btn__icon" aria-hidden="true"></i>
+            Falar com o escritório
+          </a>
+          <a href="#equipe" class="btn btn--ghost">Conhecer os sócios</a>
+        </div>
+
+        <dl class="hero__stats">
+          <div><dt>Sócios</dt><dd>04</dd></div>
+          <div><dt>No mercado</dt><dd>18 anos</dd></div>
+          <div><dt>Áreas de atuação</dt><dd>06</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero__figure reveal" style="--delay:.15s">
+        <div class="plaque">
+          <span class="plaque__mark">BFL</span>
+          <span class="plaque__rule" aria-hidden="true"></span>
+          <span class="plaque__line">SOCIEDADE DE ADVOGADOS</span>
+          <span class="plaque__line plaque__line--sm">EST. 2007 · OAB/SP 00.000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       ÁREAS DE ATUAÇÃO — DEPARTAMENTOS
+  ====================================================== -->
+  <section class="section" id="areas">
+    <div class="wrap">
+      <p class="eyebrow reveal">Departamentos</p>
+      <h2 class="section__title reveal">Seis áreas, cada uma com um responsável direto</h2>
+
+      <div class="dept-grid">
+
+        <article class="dept-card reveal">
+          <span class="dept-card__num">01</span>
+          <h3>Direito Empresarial</h3>
+          <p>Constituição societária, contratos comerciais, fusões e prevenção de litígios corporativos.</p>
+          <a href="#" class="dept-card__link js-whatsapp" data-wa-message="Olá! Gostaria de falar sobre Direito Empresarial.">Falar sobre este tema <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="dept-card reveal" style="--delay:.05s">
+          <span class="dept-card__num">02</span>
+          <h3>Direito Tributário</h3>
+          <p>Planejamento fiscal, defesa em autuações e recuperação de créditos tributários.</p>
+          <a href="#" class="dept-card__link js-whatsapp" data-wa-message="Olá! Gostaria de falar sobre Direito Tributário.">Falar sobre este tema <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="dept-card reveal" style="--delay:.1s">
+          <span class="dept-card__num">03</span>
+          <h3>Direito Trabalhista</h3>
+          <p>Defesa em reclamações, compliance trabalhista e negociações coletivas.</p>
+          <a href="#" class="dept-card__link js-whatsapp" data-wa-message="Olá! Gostaria de falar sobre Direito Trabalhista.">Falar sobre este tema <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="dept-card reveal" style="--delay:.15s">
+          <span class="dept-card__num">04</span>
+          <h3>Direito Civil</h3>
+          <p>Contratos, responsabilidade civil e disputas patrimoniais conduzidas com estratégia clara.</p>
+          <a href="#" class="dept-card__link js-whatsapp" data-wa-message="Olá! Gostaria de falar sobre Direito Civil.">Falar sobre este tema <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="dept-card reveal" style="--delay:.2s">
+          <span class="dept-card__num">05</span>
+          <h3>Direito de Família</h3>
+          <p>Divórcio, guarda, pensão e partilha de bens conduzidos com cuidado e discrição.</p>
+          <a href="#" class="dept-card__link js-whatsapp" data-wa-message="Olá! Gostaria de falar sobre Direito de Família.">Falar sobre este tema <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="dept-card reveal" style="--delay:.25s">
+          <span class="dept-card__num">06</span>
+          <h3>Direito Imobiliário</h3>
+          <p>Due diligence, contratos de compra e venda e regularização de imóveis.</p>
+          <a href="#" class="dept-card__link js-whatsapp" data-wa-message="Olá! Gostaria de falar sobre Direito Imobiliário.">Falar sobre este tema <span aria-hidden="true">→</span></a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       EQUIPE — QUADRO DE SÓCIOS (ELEMENTO DE ASSINATURA)
+  ====================================================== -->
+  <section class="section section--board" id="equipe">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--light reveal">Quadro de sócios</p>
+      <h2 class="section__title section__title--light reveal">Fale direto com quem cuida do seu caso</h2>
+      <p class="board__intro reveal" style="--delay:.05s">Cada sócio responde diretamente pela sua área. Escolha o especialista certo para o seu assunto.</p>
+
+      <!-- IMAGEM: cada .team-row pode receber uma foto real trocando o conteúdo de
+           .team-row__avatar por <img src="assets/foto-socio.jpg" alt="Nome do sócio" class="team-row__avatar-img"> -->
+      <div class="team-board" id="team-board">
+
+        <div class="team-row reveal">
+          <span class="team-row__avatar" aria-hidden="true">EB</span>
+          <div class="team-row__info">
+            <p class="team-row__name">Dr. Eduardo Bastos</p>
+            <p class="team-row__role">Sócio fundador · Direito Empresarial</p>
+            <p class="team-row__oab">OAB/SP 111.111</p>
+          </div>
+          <a href="#" class="btn btn--outline-light btn--sm js-whatsapp" data-wa-message="Olá, Dr. Eduardo! Gostaria de falar sobre um caso de Direito Empresarial.">Falar com Eduardo</a>
+        </div>
+
+        <div class="team-row reveal" style="--delay:.06s">
+          <span class="team-row__avatar" aria-hidden="true">RF</span>
+          <div class="team-row__info">
+            <p class="team-row__name">Dra. Renata Freitas</p>
+            <p class="team-row__role">Sócia · Direito Tributário</p>
+            <p class="team-row__oab">OAB/SP 222.222</p>
+          </div>
+          <a href="#" class="btn btn--outline-light btn--sm js-whatsapp" data-wa-message="Olá, Dra. Renata! Gostaria de falar sobre um caso de Direito Tributário.">Falar com Renata</a>
+        </div>
+
+        <div class="team-row reveal" style="--delay:.12s">
+          <span class="team-row__avatar" aria-hidden="true">ML</span>
+          <div class="team-row__info">
+            <p class="team-row__name">Dr. Marcelo Lima</p>
+            <p class="team-row__role">Sócio · Direito Trabalhista</p>
+            <p class="team-row__oab">OAB/SP 333.333</p>
+          </div>
+          <a href="#" class="btn btn--outline-light btn--sm js-whatsapp" data-wa-message="Olá, Dr. Marcelo! Gostaria de falar sobre um caso de Direito Trabalhista.">Falar com Marcelo</a>
+        </div>
+
+        <div class="team-row reveal" style="--delay:.18s">
+          <span class="team-row__avatar" aria-hidden="true">BN</span>
+          <div class="team-row__info">
+            <p class="team-row__name">Dra. Beatriz Nogueira</p>
+            <p class="team-row__role">Associada · Direito Civil e de Família</p>
+            <p class="team-row__oab">OAB/SP 444.444</p>
+          </div>
+          <a href="#" class="btn btn--outline-light btn--sm js-whatsapp" data-wa-message="Olá, Dra. Beatriz! Gostaria de falar sobre um caso de Direito Civil ou de Família.">Falar com Beatriz</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       DIFERENCIAIS — NÚMEROS DO ESCRITÓRIO
+  ====================================================== -->
+  <section class="section" id="diferenciais">
+    <div class="wrap">
+      <p class="eyebrow reveal">Diferenciais</p>
+      <h2 class="section__title reveal">Estrutura de sociedade, atendimento de perto</h2>
+
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <span class="stat-card__num">18</span>
+          <span class="stat-card__label">anos de mercado</span>
+        </div>
+        <div class="stat-card reveal" style="--delay:.06s">
+          <span class="stat-card__num">04</span>
+          <span class="stat-card__label">sócios especialistas</span>
+        </div>
+        <div class="stat-card reveal" style="--delay:.12s">
+          <span class="stat-card__num">850+</span>
+          <span class="stat-card__label">casos conduzidos</span>
+        </div>
+        <div class="stat-card reveal" style="--delay:.18s">
+          <span class="stat-card__num">24h</span>
+          <span class="stat-card__label">prazo médio de resposta</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       COMO O ESCRITÓRIO ATUA
+  ====================================================== -->
+  <section class="section section--alt" id="como-atuamos">
+    <div class="wrap">
+      <p class="eyebrow reveal">Metodologia</p>
+      <h2 class="section__title reveal">Como o escritório atua</h2>
+
+      <ol class="steps">
+        <li class="steps__item reveal">
+          <span class="steps__num">1</span>
+          <h3>Triagem inicial</h3>
+          <p>Você fala com a central pelo WhatsApp e conta, em poucas palavras, o que está acontecendo.</p>
+        </li>
+        <li class="steps__item reveal" style="--delay:.08s">
+          <span class="steps__num">2</span>
+          <h3>Encaminhamento</h3>
+          <p>O caso é direcionado ao sócio responsável pela área jurídica correspondente.</p>
+        </li>
+        <li class="steps__item reveal" style="--delay:.16s">
+          <span class="steps__num">3</span>
+          <h3>Estratégia conjunta</h3>
+          <p>O sócio apresenta um plano de ação, com prazos e custos definidos antes de começar.</p>
+        </li>
+        <li class="steps__item reveal" style="--delay:.24s">
+          <span class="steps__num">4</span>
+          <h3>Acompanhamento</h3>
+          <p>O escritório conduz o processo com atualizações periódicas até a solução do caso.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       DEPOIMENTOS
+  ====================================================== -->
+  <section class="section" id="depoimentos">
+    <div class="wrap">
+      <p class="eyebrow reveal">Depoimentos</p>
+      <h2 class="section__title reveal">O que dizem os clientes</h2>
+
+      <div class="carousel reveal" id="carousel">
+        <div class="carousel__track" id="carousel-track">
+
+          <figure class="testimonial">
+            <span class="testimonial__mark" aria-hidden="true">“</span>
+            <blockquote>Fomos direto ao sócio de tributário e resolvemos uma autuação que estava travada havia meses. Time muito bem dividido por especialidade.</blockquote>
+            <figcaption>Companhia Vetor Ltda. — Direito Tributário</figcaption>
+          </figure>
+
+          <figure class="testimonial">
+            <span class="testimonial__mark" aria-hidden="true">“</span>
+            <blockquote>A Dra. Beatriz conduziu meu divórcio com muita seriedade e clareza em cada etapa. Me senti amparada do início ao fim.</blockquote>
+            <figcaption>Juliana R. — Direito de Família</figcaption>
+          </figure>
+
+          <figure class="testimonial">
+            <span class="testimonial__mark" aria-hidden="true">“</span>
+            <blockquote>Formalizamos a fusão das duas empresas com o Dr. Eduardo em tempo recorde, com resposta rápida sempre que precisamos.</blockquote>
+            <figcaption>Grupo Amaral — Direito Empresarial</figcaption>
+          </figure>
+
+          <figure class="testimonial">
+            <span class="testimonial__mark" aria-hidden="true">“</span>
+            <blockquote>O Dr. Marcelo nos ajudou a organizar o compliance trabalhista antes que virasse um problema. Atuação preventiva de verdade.</blockquote>
+            <figcaption>Indústria Nortel — Direito Trabalhista</figcaption>
+          </figure>
+
+        </div>
+
+        <div class="carousel__controls">
+          <button class="carousel__arrow" id="carousel-prev" aria-label="Depoimento anterior">‹</button>
+          <div class="carousel__dots" id="carousel-dots"></div>
+          <button class="carousel__arrow" id="carousel-next" aria-label="Próximo depoimento">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       FAQ
+  ====================================================== -->
+  <section class="section section--alt" id="faq">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow reveal">Dúvidas frequentes</p>
+      <h2 class="section__title reveal">Perguntas comuns sobre o escritório</h2>
+
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Como sei com qual sócio vou falar?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>Ao entrar em contato pela central, entendemos o assunto e encaminhamos você diretamente ao sócio responsável pela área. Você também pode chamar um sócio específico direto pelo quadro de equipe acima.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            A primeira conversa tem custo?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>Não. A triagem inicial pelo WhatsApp serve para entender o seu caso e direcionar você ao especialista certo — sem compromisso.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            O escritório atende empresas e pessoas físicas?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>Sim. Atuamos tanto em causas corporativas quanto em questões pessoais, com sócios dedicados a cada tipo de demanda.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Atendem clientes de outras cidades?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>Sim. Grande parte do atendimento é feita remotamente, por videochamada e WhatsApp, com reuniões presenciais quando necessário.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Como funcionam os honorários?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>Os valores são definidos após a análise do caso pelo sócio responsável e apresentados por escrito antes do início dos trabalhos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       CONTATO
+  ====================================================== -->
+  <section class="section section--board" id="contato">
+    <div class="wrap contact__grid">
+      <div class="reveal">
+        <p class="eyebrow eyebrow--light">Central de atendimento</p>
+        <h2 class="section__title section__title--light">Vamos entender o seu caso</h2>
+        <p class="contact__lead">Chame agora a central do escritório — encaminhamos você ao sócio certo em poucas horas.</p>
+
+        <ul class="contact-info">
+          <li><span>Telefone / WhatsApp</span><strong>(11) 98888-8888</strong></li>
+          <li><span>E-mail</span><strong>contato@bfladvogados.com.br</strong></li>
+          <li><span>Endereço</span><strong>Av. Faria Lima, 000 — São Paulo, SP</strong></li>
+          <li><span>Atendimento</span><strong>Seg. a sex., 9h às 19h</strong></li>
+        </ul>
+      </div>
+
+      <div class="contact-card reveal" style="--delay:.1s">
+        <span class="plaque__mark plaque__mark--sm">BFL</span>
+        <h3>Fale com a central</h3>
+        <p>Encaminhamos ao sócio certo em até 24h úteis.</p>
+        <a href="#" class="btn btn--brass btn--full js-whatsapp" data-wa-message="Olá! Gostaria de falar com a central do escritório sobre o meu caso.">
+          <i class="fab fa-whatsapp btn__icon" aria-hidden="true"></i>
+          Iniciar conversa no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================================================
+     RODAPÉ
+====================================================== -->
+<footer class="site-footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark" aria-hidden="true">BFL</span>
+      <div>
+        <p class="footer__name">Bastos Freitas Lima Advogados</p>
+        <p class="footer__oab">OAB/SP 111.111 · 222.222 · 333.333 · 444.444</p>
+      </div>
+    </div>
+
+    <nav class="footer__links" aria-label="Links do rodapé">
+      <a href="#areas">Áreas</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <p class="footer__disclaimer">Este site tem caráter informativo e não substitui uma consulta jurídica. Cada caso deve ser analisado individualmente pelo sócio responsável.</p>
+
+    <p class="footer__copy">© <span id="year"></span> Bastos Freitas Lima Advogados. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="./script-escritorio.js"></script>
+</body>
+</html>
