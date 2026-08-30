@@ -43,8 +43,8 @@
   /* ---- 4. IMAGENS ---------------------------------------------------------
      Troque só o caminho do arquivo para usar suas próprias fotos.
      Aceita .jpg, .png, .webp — não precisa ser .svg.                      */
-  --img-hero:    url('./foto-hero.svg');
-  --img-sobre:   url('./foto-sobre.svg');
+  --img-hero:    url('./assets/images/foto-hero.jpg');
+  --img-sobre:   url('./assets/images/foto-sobre.jpg');
 
   /* ---- 5. TRANSIÇÕES ------------------------------------------------------ */
   --transicao-rapida: 180ms ease;

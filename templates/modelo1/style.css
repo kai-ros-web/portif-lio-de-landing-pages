@@ -34,8 +34,8 @@
 
   /* ---- 4. IMAGENS -----------------------------------------------------------
      Troque só o caminho para usar suas próprias fotos (.jpg, .png, .webp). */
-  --img-hero:  url('./escri.jpg');
-  --img-sobre: url('./escri.jpg');
+  --img-hero:  url('./assets/images/foto-hero.jpg');
+  --img-sobre: url('./assets/images/foto-sobre.jpg');
 
   /* ---- 5. TRANSIÇÕES ---------------------------------------------------------- */
   --transicao-rapida: 160ms ease;
