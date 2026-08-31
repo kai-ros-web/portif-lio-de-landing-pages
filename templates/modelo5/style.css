@@ -46,11 +46,11 @@
   --fonte-rotulo:  "Space Mono", "Courier New", monospace;       /* protocolos, códigos */
 
   /* ---- Imagens — troque pelas fotos reais do escritório -------- */
-  --img-sobre:     url('assets/geral/sobre.jpg');            /* proporção ~4:5 */
-  --img-membro-1:  url('assets/equipe/ana-cordeiro.jpg');    /* proporção 3:4 */
-  --img-membro-2:  url('assets/equipe/rafael-martins.jpg');  /* proporção 3:4 */
-  --img-membro-3:  url('assets/equipe/beatriz-salles.jpg');  /* proporção 3:4 */
-  --img-membro-4:  url('assets/equipe/thiago-nunes.jpg');    /* proporção 3:4 */
+  --img-sobre:     url('./assets/images/foto-hero.jpg');            /* proporção ~4:5 */
+  --img-membro-1:  url('./assets/images/perfil1.jpg');    /* proporção 3:4 */
+  --img-membro-2:  url('./assets/images/perfil2.jpg');  /* proporção 3:4 */
+  --img-membro-3:  url('./assets/images/perfil3.jpg');  /* proporção 3:4 */
+  --img-membro-4:  url('./assets/images/perfil4.jpg');    /* proporção 3:4 */
 
   /* ---- Layout ---------------------------------------------------- */
   --largura-max: 1180px;
