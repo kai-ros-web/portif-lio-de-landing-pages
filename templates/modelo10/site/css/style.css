@@ -1,0 +1,757 @@
+/* =========================================================
+   PSICÓLOGA JÉSSICA FERREIRA — LANDING PAGE
+   Mobile-first | fácil de customizar via variáveis abaixo
+   ========================================================= */
+
+/* -----------------------------------------------------------
+   1. VARIÁVEIS DE TEMA — mude cores/fontes/espaçamentos aqui
+   ----------------------------------------------------------- */
+:root {
+  /* Cores principais */
+  --color-dark: #0a2318;         /* verde escuro (fundo hero / seções escuras) */
+  --color-dark-2: #071810;       /* verde ainda mais escuro (gradientes) */
+  --color-card-dark: #0e2a1c;    /* fundo dos cards em seções escuras */
+  --color-light: #eef1ec;        /* fundo das seções claras (cream) */
+  --color-white: #ffffff;
+  --color-off-white: #f8f9f7;    /* fundo do rodapé */
+
+  --color-gold: #d9bb80;         /* dourado principal (botões, bordas, destaques) */
+  --color-gold-light: #f0ddb0;   /* dourado claro (textos em destaque) */
+  --color-gold-dark: #b8935a;    /* dourado escuro (gradiente, hover) */
+
+  --color-teal: #1f4136;         /* verde petróleo — títulos em fundo claro */
+  --color-text-dark: #1a2620;    /* texto padrão em fundo claro */
+  --color-text-muted: #5b6862;   /* texto secundário em fundo claro */
+  --color-text-onDark: #f3f1ea;  /* texto padrão em fundo escuro */
+  --color-text-onDark-muted: #c3ccc5; /* texto secundário em fundo escuro */
+
+  --color-whatsapp: #25d366;
+
+  /* Tipografia */
+  --font-base: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout */
+  --container-max: 1180px;
+  --container-pad: 20px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Sombras */
+  --shadow-soft: 0 10px 30px rgba(10, 35, 24, 0.12);
+  --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.35);
+
+  /* Transições */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* -----------------------------------------------------------
+   2. RESET BÁSICO
+   ----------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body, h1, h2, h3, h4, p, ul, li, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { font: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+
+body {
+  font-family: var(--font-base);
+  color: var(--color-text-dark);
+  background: var(--color-light);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+
+.text-center { text-align: center; }
+.text-gold { color: var(--color-gold-light); }
+
+/* -----------------------------------------------------------
+   3. TIPOGRAFIA GERAL
+   ----------------------------------------------------------- */
+.section-title {
+  font-size: clamp(1.5rem, 5vw, 2.3rem);
+  line-height: 1.28;
+  font-weight: 500;
+  color: var(--color-teal);
+  letter-spacing: -0.01em;
+}
+.section-title strong { font-weight: 700; }
+.section-title--onDark { color: var(--color-text-onDark); }
+.section-title--onDark strong { color: var(--color-gold-light); }
+
+.section-lead {
+  margin-top: 16px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  max-width: 640px;
+}
+.section-lead--onDark { color: var(--color-text-onDark-muted); }
+.text-center .section-lead,
+.section-lead.text-center { margin-left: auto; margin-right: auto; }
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--color-gold-dark);
+  margin-bottom: 6px;
+}
+
+.section-icon {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 18px;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.section-icon img { width: 20px; height: 20px; object-fit: contain; }
+
+/* -----------------------------------------------------------
+   4. SEÇÕES — base
+   ----------------------------------------------------------- */
+.section { padding: 64px 0; position: relative; overflow: hidden; }
+.section--dark {
+  background: linear-gradient(160deg, var(--color-dark) 0%, var(--color-dark-2) 100%);
+  color: var(--color-text-onDark);
+}
+.section--light { background: var(--color-light); }
+
+/* brilho decorativo sutil (sem SVG, apenas gradientes) */
+.section--dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(480px 320px at 85% -10%, rgba(217, 187, 128, 0.10), transparent 70%),
+    radial-gradient(420px 300px at -10% 110%, rgba(217, 187, 128, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+/* -----------------------------------------------------------
+   5. BOTÕES
+   ----------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: normal;
+  text-align: center;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), filter 0.25s var(--ease);
+  width: 100%;
+  max-width: 380px;
+}
+.btn__icon { width: 20px; height: 20px; flex-shrink: 0; }
+
+.btn--gold {
+  background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 55%, var(--color-gold-dark) 100%);
+  color: var(--color-dark);
+  box-shadow: var(--shadow-soft);
+}
+.btn--dark {
+  background: linear-gradient(135deg, #123527 0%, var(--color-dark) 100%);
+  color: var(--color-text-onDark);
+  border: 1px solid rgba(217, 187, 128, 0.35);
+}
+
+.btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.btn:active { transform: translateY(0); }
+
+.text-center .btn { margin-left: auto; margin-right: auto; }
+
+/* -----------------------------------------------------------
+   6. HERO
+   ----------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  background: var(--color-dark);
+  overflow: hidden;
+  padding: 110px 0 150px;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background-position: center 12%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.85;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6,20,13,0.97) 0%, rgba(6,20,13,0.86) 42%, rgba(6,20,13,0.35) 72%, rgba(6,20,13,0.15) 100%),
+    linear-gradient(0deg, rgba(6,20,13,0.6) 0%, transparent 30%);
+}
+
+.hero__inner { position: relative; z-index: 2; }
+.hero__content { max-width: 480px; }
+
+.hero__title {
+  font-size: clamp(1.9rem, 7vw, 2.7rem);
+  line-height: 1.18;
+  font-weight: 600;
+  color: var(--color-text-onDark);
+  letter-spacing: -0.01em;
+}
+.hero__title .text-gold { font-weight: 700; }
+
+.hero__subtitle {
+  margin-top: 18px;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--color-text-onDark-muted);
+  max-width: 420px;
+}
+.hero__subtitle strong { color: var(--color-text-onDark); font-weight: 600; }
+
+.hero .btn { margin-top: 26px; }
+
+.hero__rating {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--color-text-onDark-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.stars { color: var(--color-gold); letter-spacing: 2px; font-size: 0.95em; }
+.stars--sm { font-size: 0.85rem; }
+
+.hero__badge {
+  position: absolute;
+  top: 26px;
+  right: 20px;
+  z-index: 3;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+.hero__badge img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero__chips {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: none; /* aparecem a partir do tablet, onde há espaço junto à foto */
+}
+.chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(248, 249, 247, 0.94);
+  color: var(--color-text-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  white-space: nowrap;
+}
+.chip img { width: 15px; height: 15px; }
+
+/* -----------------------------------------------------------
+   7. TICKER
+   ----------------------------------------------------------- */
+.ticker {
+  background: linear-gradient(90deg, var(--color-gold-dark), var(--color-gold), var(--color-gold-light), var(--color-gold), var(--color-gold-dark));
+  overflow: hidden;
+  padding: 10px 0;
+}
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 22s linear infinite;
+}
+.ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--color-dark);
+  white-space: nowrap;
+}
+.ticker__dot { font-size: 0.7rem; color: var(--color-dark); opacity: 0.6; }
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* -----------------------------------------------------------
+   8. SEÇÃO "DORES"
+   ----------------------------------------------------------- */
+.dores__grid { display: flex; flex-direction: column; gap: 30px; position: relative; z-index: 1; }
+.dores__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+.dores__text .eyebrow-line {
+  font-size: clamp(1.15rem, 4vw, 1.4rem);
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--color-text-onDark);
+  margin: 22px 0 10px;
+}
+.dores__text .eyebrow-line:first-child { margin-top: 0; }
+.dores__text p:not(.eyebrow-line) {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-onDark-muted);
+  margin-bottom: 6px;
+}
+.dores__text .btn { margin-top: 26px; }
+
+/* -----------------------------------------------------------
+   9. SEÇÃO "COMO FUNCIONA" — cards
+   ----------------------------------------------------------- */
+.processo .section-title,
+.processo .section-lead { max-width: 720px; margin-left: auto; margin-right: auto; }
+
+.cards-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.card {
+  position: relative;
+  background: linear-gradient(160deg, var(--color-card-dark), var(--color-dark-2));
+  border: 1px solid rgba(217, 187, 128, 0.18);
+  border-radius: var(--radius-md);
+  padding: 28px 24px 26px;
+  overflow: hidden;
+}
+.card__top-accent {
+  position: absolute;
+  top: 0; left: 24px; right: 24px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  border-radius: var(--radius-pill);
+}
+.card__icon { width: 38px; height: 38px; margin-bottom: 16px; }
+.card h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--color-text-onDark);
+  margin-bottom: 10px;
+}
+.card p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-text-onDark-muted);
+}
+.card p strong { color: var(--color-gold-light); font-weight: 600; }
+.card--wide { grid-column: 1 / -1; }
+
+/* -----------------------------------------------------------
+   10. TRANSIÇÃO
+   ----------------------------------------------------------- */
+.transicao .section-title,
+.transicao .section-lead { max-width: 620px; margin-left: auto; margin-right: auto; }
+.transicao .btn { margin-top: 28px; }
+
+/* -----------------------------------------------------------
+   11. SEÇÃO "SOBRE"
+   ----------------------------------------------------------- */
+.sobre { position: relative; }
+.sobre__watermark {
+  position: absolute;
+  top: 40%;
+  left: -18px;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: left center;
+  font-family: 'Poppins', cursive;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 2.4rem;
+  color: rgba(217, 187, 128, 0.08);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+.sobre__watermark--right { left: auto; right: -18px; transform: translateY(-50%) rotate(90deg); transform-origin: right center; }
+
+.sobre__grid { position: relative; z-index: 1; display: flex; flex-direction: column-reverse; gap: 34px; }
+.sobre__text .dots { color: var(--color-gold); letter-spacing: 4px; font-size: 1rem; margin-bottom: 10px; }
+.sobre__text .section-title { margin-bottom: 18px; }
+.sobre__text p:not(.dots) {
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: var(--color-text-onDark-muted);
+  margin-bottom: 14px;
+}
+.sobre__text .btn { margin-top: 12px; }
+
+.sobre__media img {
+  width: 100%;
+  height: auto;
+  max-width: 420px;
+  margin: 0 auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* -----------------------------------------------------------
+   12. DEPOIMENTOS
+   ----------------------------------------------------------- */
+.depoimentos__rating {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.carousel {
+  margin-top: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.carousel__viewport { flex: 1; overflow: hidden; }
+.carousel__track {
+  display: flex;
+  transition: transform 0.45s var(--ease);
+}
+.testimonial {
+  flex: 0 0 100%;
+  max-width: 100%;
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(10,35,24,0.06);
+}
+.testimonial__head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.testimonial__avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.testimonial__name { font-size: 0.92rem; font-weight: 600; color: var(--color-text-dark); display: flex; align-items: center; gap: 5px; }
+.verified { color: #2f80ed; font-size: 0.8em; }
+.testimonial__date { font-size: 0.75rem; color: var(--color-text-muted); margin-top: 2px; }
+.testimonial__google {
+  margin-left: auto;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--color-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; color: #4285F4;
+  flex-shrink: 0;
+}
+.testimonial__text {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.carousel__arrow {
+  flex-shrink: 0;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: var(--shadow-soft);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s var(--ease);
+}
+.carousel__arrow:hover { background: var(--color-gold-light); }
+.chevron { width: 8px; height: 8px; border-right: 2px solid var(--color-teal); border-top: 2px solid var(--color-teal); }
+.chevron--left { transform: rotate(-135deg); margin-left: 3px; }
+.chevron--right { transform: rotate(45deg); margin-right: 3px; }
+
+.carousel__dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.carousel__dots button {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(31,65,54,0.25);
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.carousel__dots button.is-active { background: var(--color-teal); transform: scale(1.2); }
+
+.depoimentos .btn { margin-top: 30px; }
+
+/* -----------------------------------------------------------
+   13. FAQ / ACORDEÃO
+   ----------------------------------------------------------- */
+.faq .section-title,
+.faq .section-lead { max-width: 680px; margin-left: auto; margin-right: auto; }
+
+.accordion { margin: 36px 0; position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; max-width: 720px; margin-left: auto; margin-right: auto; }
+.accordion__item {
+  background: linear-gradient(120deg, var(--color-gold-dark), var(--color-gold), var(--color-gold-light));
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  text-align: left;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-dark);
+}
+.accordion__trigger strong { font-weight: 800; }
+
+.accordion__icon {
+  flex-shrink: 0;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--color-dark);
+  position: relative;
+  transition: transform 0.3s var(--ease);
+}
+.accordion__icon::before,
+.accordion__icon::after {
+  content: "";
+  position: absolute;
+  background: var(--color-dark);
+  top: 50%; left: 50%;
+}
+.accordion__icon::before { width: 10px; height: 2px; transform: translate(-50%, -50%); }
+.accordion__icon::after { width: 2px; height: 10px; transform: translate(-50%, -50%); transition: transform 0.3s var(--ease); }
+.accordion__item.is-open .accordion__icon { transform: rotate(180deg); }
+.accordion__item.is-open .accordion__icon::after { transform: translate(-50%, -50%) scaleY(0); }
+
+.accordion__panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s var(--ease), padding 0.35s var(--ease);
+  background: rgba(6, 20, 13, 0.92);
+}
+.accordion__panel p {
+  padding: 4px 20px 20px;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--color-text-onDark-muted);
+}
+.accordion__item.is-open .accordion__panel { max-height: 260px; }
+
+.faq .btn { margin-top: 8px; }
+
+/* -----------------------------------------------------------
+   14. RODAPÉ
+   ----------------------------------------------------------- */
+.footer { background: var(--color-off-white); padding: 60px 0 0; color: var(--color-text-dark); }
+.footer__brand { display: flex; align-items: center; gap: 12px; justify-content: center; }
+.footer__brand img { width: 38px; height: 38px; border-radius: 50%; }
+.footer__name { font-size: 0.95rem; font-weight: 700; color: var(--color-teal); }
+.footer__crp { font-size: 0.75rem; color: var(--color-text-muted); }
+
+.footer__tagline {
+  max-width: 420px;
+  margin: 20px auto 0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.footer__social {
+  margin: 26px auto 0;
+  max-width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-dark);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.footer__social img { width: 18px; height: 18px; }
+.footer__social span { font-size: 0.78rem; color: var(--color-text-onDark-muted); white-space: nowrap; }
+
+.footer__cta-title {
+  margin-top: 34px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-teal);
+}
+
+.footer__whatsapp-box {
+  margin: 20px auto 0;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--color-dark);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  transition: transform 0.25s var(--ease);
+}
+.footer__whatsapp-box:hover { transform: translateY(-2px); }
+.footer__whatsapp-box img { flex-shrink: 0; }
+.footer__whatsapp-box strong { display: block; color: var(--color-gold-light); font-size: 0.92rem; margin-bottom: 4px; }
+.footer__whatsapp-box span { font-size: 0.82rem; line-height: 1.5; color: var(--color-text-onDark-muted); }
+
+.footer__bottom { margin-top: 46px; background: var(--color-dark); padding: 20px 0; }
+.footer__bottom-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--color-text-onDark-muted);
+}
+.footer__bottom-inner strong { color: var(--color-gold-light); }
+.footer__credit { opacity: 0.7; }
+
+/* -----------------------------------------------------------
+   15. BOTÃO FLUTUANTE WHATSAPP
+   ----------------------------------------------------------- */
+.float-whatsapp {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 50;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-whatsapp);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+  animation: float-pulse 2.6s ease-in-out infinite;
+}
+.float-whatsapp img { width: 26px; height: 26px; filter: brightness(0) invert(1); }
+
+@keyframes float-pulse {
+  0%, 100% { box-shadow: 0 10px 24px rgba(0,0,0,0.3), 0 0 0 0 rgba(37, 211, 102, 0.5); }
+  50% { box-shadow: 0 10px 24px rgba(0,0,0,0.3), 0 0 0 10px rgba(37, 211, 102, 0); }
+}
+
+/* =========================================================
+   16. RESPONSIVO — TABLET (>=640px)
+   ========================================================= */
+@media (min-width: 640px) {
+  .cards-grid { grid-template-columns: 1fr 1fr; }
+  .dores__media img { max-width: 420px; margin: 0 auto; }
+  .testimonial { padding: 26px 28px; }
+}
+
+/* =========================================================
+   17. RESPONSIVO — DESKTOP (>=1024px)
+   ========================================================= */
+@media (min-width: 1024px) {
+  :root { --container-pad: 32px; }
+  .section { padding: 100px 0; }
+
+  .hero { min-height: 88vh; padding: 0; }
+  .hero__inner { width: 100%; }
+  .hero__content { max-width: 560px; }
+
+  /* a partir do desktop, a foto ocupa só a coluna direita — evita corte
+     estranho de fotos verticais em telas muito largas */
+  .hero__bg {
+    left: auto;
+    width: 54%;
+    background-position: center 8%;
+    opacity: 1;
+  }
+  .hero__scrim {
+    background: linear-gradient(90deg,
+      var(--color-dark-2) 0%,
+      var(--color-dark-2) 42%,
+      rgba(6,20,13,0.88) 48%,
+      rgba(6,20,13,0.35) 58%,
+      rgba(6,20,13,0.05) 68%,
+      transparent 100%);
+  }
+  .hero .btn { width: auto; }
+  .hero__title { font-size: 3.1rem; }
+  .hero__subtitle { font-size: 1.05rem; max-width: 460px; }
+
+  /* os chips só aparecem quando a foto já tem sua própria coluna
+     dedicada (a partir daqui), evitando sobreposição com o texto */
+  .hero__chips { display: block; }
+  .chip--1 { left: 42%; bottom: 28%; }
+  .chip--2 { right: 6%; top: 26%; }
+  .chip--3 { right: 13%; bottom: 14%; }
+
+  .dores__grid { flex-direction: row; align-items: center; gap: 60px; }
+  .dores__media { flex: 0 0 42%; }
+  .dores__media img { max-width: 100%; }
+  .dores__text { flex: 1; }
+  .dores__text .btn { width: auto; }
+
+  .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .card { padding: 34px 30px; }
+
+  .sobre__grid { flex-direction: row; align-items: center; gap: 70px; }
+  .sobre__text { flex: 1.1; }
+  .sobre__media { flex: 0.9; }
+  .sobre__media img { max-width: 100%; }
+  .sobre__text .btn { width: auto; }
+
+  .carousel { max-width: 900px; margin-left: auto; margin-right: auto; gap: 18px; }
+  .testimonial { padding: 30px 32px; }
+
+  .transicao .btn,
+  .depoimentos .btn,
+  .faq .btn { width: auto; }
+
+  .footer__bottom-inner { flex-direction: row; justify-content: space-between; text-align: left; }
+}
+
+@media (min-width: 1280px) {
+  .hero__title { font-size: 3.4rem; }
+}
