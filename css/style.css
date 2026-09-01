@@ -257,6 +257,40 @@ footer{padding:28px 0;text-align:center;font-size:0.78rem;color:var(--ink-soft);
   .reveal{transition:none;opacity:1;transform:none;}
 }
 
+/* ---- whatsapp ---- */
+.whatsapp-float{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  width:56px;
+  height:56px;
+  background:#25D366;
+  color:#fff;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 18px rgba(0,0,0,0.25);
+  z-index:90;
+  transition:transform .2s ease;
+}
+.whatsapp-float:hover{transform:scale(1.08);color:#fff;}
+.whatsapp-float i{font-size:1.6rem;}
+
+.card-whats{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#25D366;
+  font-size:1.05rem;
+}
+.card-whats:hover{color:#1ebe5b;}
+
+@media (max-width:640px){
+  .whatsapp-float{width:50px;height:50px;bottom:16px;right:16px;}
+  .whatsapp-float i{font-size:1.4rem;}
+}
+
 /* ---- responsive ---- */
 @media (max-width:900px){
   .tracks{grid-template-columns:1fr;}
